@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Oxygen:Bold';
+  src: url('https://static.figma.com/font/Oxygen-Bold_1') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans:Regular';
+  src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans:SemiBold';
+  src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans:Bold';
+  src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora:SemiBold';
+  src: url('https://static.figma.com/font/Sora_wght__1') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora:Bold';
+  src: url('https://static.figma.com/font/Sora_wght__1') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@keyframes charge-pulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.075; }
+}
+
+@keyframes dot-strike {
+  0% { opacity: .77; }
+  17% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes dot-reveal {
+  from { transform: scaleY(.56); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes mesh-float {
+  0%, 100% { transform: perspective(1050px) translateY(0) rotateX(1.3deg) rotateY(-.9deg) scale(1.035); }
+  50% { transform: perspective(1050px) translateY(-3px) rotateX(-1.1deg) rotateY(.9deg) scale(1.041); }
+}
+
+@keyframes endpoint-spark {
+  0%, 100% { opacity: .48; scale: .74; }
+  28% { opacity: 1; scale: 1; }
+  62% { opacity: .62; scale: .82; }
+}
+
+@keyframes endpoint-spin {
+  from { rotate: -12deg; }
+  to { rotate: 348deg; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+@import './D8DesignSystem/styles.css';
+
+/* figma-kit-fonts:start */
+@font-face {
+  font-family: "Plus Jakarta Sans:SemiBold";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://static.figma.com/font/PlusJakartaSans_wght__2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans:Bold Italic";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://static.figma.com/font/PlusJakartaSans-Italic_wght__2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans:Regular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://static.figma.com/font/PlusJakartaSans_wght__2") format("woff2");
+}
+/* figma-kit-fonts:end */

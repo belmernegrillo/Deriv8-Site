@@ -1,0 +1,10 @@
+{
+  "description": "An interactive scroll story traces how random lightning becomes learned paths, branching networks, traceable steps, and harvested energy, with reduced-motion support.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

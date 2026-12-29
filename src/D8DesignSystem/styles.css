@@ -1,0 +1,61 @@
+.d8-list-title {
+  font-family: "Plus Jakarta Sans";
+  font-style: "Bold";
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0px;
+}
+
+.d8-list-subtitle {
+  font-family: "Plus Jakarta Sans";
+  font-style: "Italic";
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+
+.d8-terminal-box-text {
+  font-family: "Plus Jakarta Sans";
+  font-style: "Italic";
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0px;
+}
+
+.d8-body-text {
+  font-family: "Plus Jakarta Sans";
+  font-style: "Regular";
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0px;
+}
+
+.button-label {
+  font-family: "Plus Jakarta Sans";
+  font-style: "SemiBold";
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 26.33px;
+  letter-spacing: 0px;
+}
+
+.drop-down-large {
+  font-family: "Plus Jakarta Sans";
+  font-style: "Bold Italic";
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: 0px;
+}
+
+.label-small {
+  font-family: "Plus Jakarta Sans";
+  font-style: "Regular";
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0px;
+}
+

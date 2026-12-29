@@ -1,0 +1,18 @@
+{
+  "fonts": [
+    {
+      "font_family": "Plus Jakarta Sans",
+      "font_style": "SemiBold"
+    },
+    {
+      "font_family": "Plus Jakarta Sans",
+      "font_style": "Bold Italic"
+    },
+    {
+      "font_family": "Plus Jakarta Sans",
+      "font_style": "Regular"
+    }
+  ],
+  "kitType": "byods",
+  "metadata": {}
+}

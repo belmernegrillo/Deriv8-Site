@@ -1155,3 +1155,78 @@
   .path-team-mark::before { transition: width .7s cubic-bezier(.6,.42,.26,.96); }
   .path-team-mark > span { transition: left .7s cubic-bezier(.6,.42,.26,.96); }
 }
+
+/* Internal CRM at /internal: Option 11's Daylight palette and rings on a working tool. */
+.crm {
+  --crm-warn: #a8481a;
+  --crm-warnSoft: #fff1e6;
+  --crm-warnLine: #a8481a55;
+  min-height: 100dvh;
+  background: var(--e-base);
+  color: var(--e-text);
+  font-variant-numeric: tabular-nums;
+}
+/* The sign-in screen wears the Option 11 hero wash. */
+.crm.crm-login { background: linear-gradient(90deg, #fff, #f6f8fc 45%, #e5e9ff); }
+.crm [tabindex="-1"]:focus-visible, .crm .crm-note:focus-visible { outline: none; }
+/* Facts on one line are parted by a small dot. */
+.crm-facts > .crm-plain::before { content: none; }
+.crm-facts > * + *:not(.crm-plain)::before { content: '·'; display: inline-block; margin-right: .5rem; color: var(--e-muted); text-decoration: none; }
+.crm-primary { background: linear-gradient(90deg, #5548c8, #23639c); }
+.crm-primary:hover:not(:disabled) { background: var(--e-actionHover); }
+.crm-select {
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%2351607a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .7rem center;
+}
+.crm-select.w-full { padding-right: 2.25rem; }
+/* Stages are colour coded along the logo's two gradients, cool to warm as a lead advances. Green marks a win. */
+.crm [data-stage] { --stage: #8cdfdb; }
+.crm [data-stage="contacted"] { --stage: #89b1f7; }
+.crm [data-stage="talking"], .crm [data-stage="discovery"] { --stage: #9e8ce0; }
+.crm [data-stage="poc"] { --stage: #f9b6bb; }
+.crm [data-stage="diligence"], .crm [data-stage="pilot"] { --stage: #ffd6b2; }
+.crm [data-stage="won"] { --stage: #157447; }
+.crm [data-stage="lost"] { --stage: #828ca3; }
+.crm-stage-dot { width: .625rem; height: .625rem; flex: none; border-radius: 50%; background: var(--stage); box-shadow: inset 0 0 0 1px #16234121; }
+.crm-stage-tint { background: color-mix(in srgb, var(--stage) 34%, #fff); }
+.crm-stage-tint:is([data-stage="won"], [data-stage="lost"]) { background: color-mix(in srgb, var(--stage) 15%, #fff); }
+.crm-stage-fill { border-color: transparent; background: var(--stage); color: #162341; }
+.crm-stage-fill[data-stage="won"] { color: #fff; }
+.crm-column { background: color-mix(in srgb, var(--stage) 20%, var(--e-base)); }
+.crm-column:is([data-stage="won"], [data-stage="lost"]) { background: color-mix(in srgb, var(--stage) 9%, var(--e-base)); }
+.crm-column[data-over] { outline: 2px solid var(--e-accent); outline-offset: 2px; }
+@media (min-width: 1024px) { .crm-board { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); } }
+.crm-sort-hint { opacity: 0; }
+.crm-sort:is(:hover, :focus-visible) .crm-sort-hint { opacity: .6; }
+.crm-row:hover { background: linear-gradient(90deg, transparent, #fff 12%, #fff 88%, transparent); }
+@media (hover: hover) {
+  .crm-row .crm-quiet, .crm-timeline .crm-quiet { opacity: .7; }
+  .crm-row:hover .crm-quiet, .crm-timeline li:hover .crm-quiet, .crm-quiet:focus-visible { opacity: 1; }
+}
+/* Notes hang from one hairline, each marked by a small ring. */
+.crm-timeline { display: grid; gap: 1.1rem; margin-left: .3rem; padding-left: 1.4rem; border-left: 1px solid var(--e-lineStrong); }
+.crm-timeline li { position: relative; }
+.crm-timeline li::before {
+  content: '';
+  position: absolute;
+  top: .5rem;
+  left: calc(-1.4rem - 5px);
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--e-accent);
+  border-radius: 50%;
+  background: var(--e-surface);
+}
+.crm-timeline li[data-quiet]::before { top: .35rem; left: calc(-1.4rem - 3px); width: 5px; height: 5px; border-color: var(--e-lineAccent); background: var(--e-lineAccent); }
+@media (prefers-reduced-motion: no-preference) {
+  .crm-scrim { animation: crm-fade .2s ease-out; }
+  .crm-drawer { animation: crm-drawer .3s cubic-bezier(.2,.7,.2,1); }
+  .crm-modal { animation: crm-rise .22s ease-out; }
+}
+@keyframes crm-fade { from { opacity: 0; } }
+@keyframes crm-drawer { from { transform: translateX(2.5rem); opacity: 0; } }
+@keyframes crm-rise { from { transform: translateY(.5rem); opacity: 0; } }

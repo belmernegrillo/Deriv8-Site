@@ -8,6 +8,7 @@
     "export:option4": "vite build && node scripts/export-option4.mjs",
     "build:lib": "vite build --config vite.config.lib.ts && tsc -p tsconfig.types.json",
     "preview": "vite preview",
+    "test": "node --test src/internal/model.test.ts",
     "format": "oxfmt"
   },
   "dependencies": {

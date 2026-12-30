@@ -5,7 +5,7 @@ export const versions = [
   { id: 'enterprise-violet', label: 'Option 3 - new content' },
   { id: 'enterprise-light', label: 'Option 4 - new content light' },
   { id: 'enterprise-shader', label: 'Option 5 - shader ambiance' },
-  { id: 'enterprise-orbit', label: 'Option 6 - orbit' },
+  { id: 'enterprise-orbit', label: 'Option 6 - Orbit Dark' },
   { id: 'enterprise-daylight', label: 'Option 7 - Daylight' },
   { id: 'narrative-paper', label: 'Option 8 - Paper' },
   { id: 'narrative-graphite', label: 'Option 9 - Graphite' },
@@ -40,6 +40,12 @@ function readOrder(): Order {
   } catch {
     return firstOrder
   }
+}
+
+/** The option the site opens on: the first one in the menu, as this browser last arranged it. */
+export function firstOption(): Version {
+  const { top, other } = readOrder()
+  return top[0] ?? other[0] ?? versions[0].id
 }
 
 const groupOf = (order: Order, id: Version): Group => order.top.includes(id) ? 'top' : 'other'

@@ -4,7 +4,7 @@ import Deriv8Logo from './Deriv8Logo'
 import EnterpriseHome from './EnterpriseHome'
 import NarrativeHome from './NarrativeHome'
 import PathHome from './PathHome'
-import VersionOptions, { type Version } from './VersionOptions'
+import VersionOptions, { firstOption, versions, type Version } from './VersionOptions'
 
 const chapters = [
   ['Lightning never strikes the same ', 'place twice.'],
@@ -429,10 +429,10 @@ function DotStory({ s, still, curved }: { s: number; still: boolean; curved: boo
 }
 
 export default function App() {
+  // The site opens on the first option in the menu. A link with ?option=7 opens that option instead.
   const [version, setVersion] = useState<Version>(() => {
-    const option = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('option')
-    return option === '13' ? 'path-orbit' : option === '12' ? 'path-home' : option === '11' ? 'narrative-rings' : option === '10' ? 'narrative-daylight' : option === '9' ? 'narrative-graphite' : option === '8' ? 'narrative-paper'
-      : option === '7' ? 'enterprise-daylight' : option === '6' ? 'enterprise-orbit' : 'enterprise-violet'
+    const asked = new URLSearchParams(window.location.search).get('option')
+    return versions.find(({ label }) => label.startsWith(`Option ${asked} `))?.id ?? firstOption()
   })
   const orbit = version === 'enterprise-orbit' || version === 'enterprise-daylight'
   const narrative = version === 'narrative-paper' || version === 'narrative-graphite' || version === 'narrative-daylight' || version === 'narrative-rings'

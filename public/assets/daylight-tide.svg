@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="680" viewBox="0 0 680 680">
+  <defs>
+    <linearGradient id="tide" x1=".1" y1=".2" x2=".9" y2=".8">
+      <stop stop-color="#9e8ce0"/>
+      <stop offset=".333" stop-color="#89b1f7"/>
+      <stop offset=".667" stop-color="#8cdfdb"/>
+      <stop offset="1" stop-color="#daf8ed"/>
+    </linearGradient>
+  </defs>
+  <circle cx="340" cy="340" r="340" fill="url(#tide)" opacity=".86"/>
+</svg>

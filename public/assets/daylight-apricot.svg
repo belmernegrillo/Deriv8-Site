@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700">
+  <defs>
+    <linearGradient id="apricot" x1="0" y1=".65" x2="1" y2=".35">
+      <stop stop-color="#ffd6b2"/>
+      <stop offset=".333" stop-color="#f9b6bb"/>
+      <stop offset=".667" stop-color="#e8b7e9"/>
+      <stop offset="1" stop-color="#b49cec"/>
+    </linearGradient>
+  </defs>
+  <circle cx="350" cy="350" r="350" fill="url(#apricot)"/>
+</svg>

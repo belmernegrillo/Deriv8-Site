@@ -2,6 +2,9 @@ import { memo, useEffect, useRef, useState } from 'react'
 import HomeContent, { homeLinks } from './HomeContent'
 import Deriv8Logo from './Deriv8Logo'
 import EnterpriseHome from './EnterpriseHome'
+import NarrativeHome from './NarrativeHome'
+import PathHome from './PathHome'
+import VersionOptions, { type Version } from './VersionOptions'
 
 const chapters = [
   ['Lightning never strikes the same ', 'place twice.'],
@@ -17,14 +20,6 @@ const newCopy = [
   ['Stop bracing. ', 'Start harvesting.'],
 ] as const
 const newTitle = 'What if lightning could strike the same place every time?'
-const versions = [
-  { id: 'home', label: 'Option 1 - lightning' },
-  { id: 'original', label: 'Option 2 - txt variation' },
-  { id: 'enterprise-violet', label: 'Option 3 - new content' },
-  { id: 'enterprise-light', label: 'Option 4 - new content light' },
-  { id: 'enterprise-shader', label: 'Option 5 - shader ambiance' },
-] as const
-type Version = (typeof versions)[number]['id']
 const copyBeat = (chapter: number) => chapter < 2 ? 0 : chapter < 4 ? 1 : 2
 
 type Point = [number, number]
@@ -215,56 +210,6 @@ function Arrow({ up }: { up: boolean }) {
   return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" className={up ? 'rotate-180' : undefined}>
     <path d="M10 3.5v12m-4.25-4.25L10 15.5l4.25-4.25" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
-}
-
-function VersionOptions({ value, onChange, light = false }: { value: Version; onChange: (version: Version) => void; light?: boolean }) {
-  const [open, setOpen] = useState(false)
-  const trigger = useRef<HTMLButtonElement>(null)
-  const close = () => {
-    setOpen(false)
-    trigger.current?.focus()
-  }
-  return (
-    <div className="relative z-10 shrink-0"
-      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}
-      onKeyDown={(event) => {
-        if (open && event.key === 'Escape') {
-          event.preventDefault()
-          close()
-        }
-      }}>
-      <button ref={trigger} type="button" aria-expanded={open} aria-controls="version-options" onClick={() => setOpen(!open)}
-        className={`flex min-h-11 max-w-[130px] cursor-pointer items-center gap-2 rounded-md border px-3 text-left text-sm leading-tight font-medium sm:max-w-[170px] xl:max-w-none ${light ? 'border-[#a78fbd] bg-[#faf7ff] text-[#4f3177] hover:border-[#7953ad] hover:bg-[#f0e7fb]' : 'border-[#574470] bg-[#171027] text-[#e5d0ff] hover:border-[#bf99ff] hover:bg-[#26183e]'}`}>
-        {versions.find((option) => option.id === value)?.label}
-        <svg aria-hidden="true" className={`shrink-0 ${open ? 'rotate-180' : ''}`} width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
-      <ul id="version-options" hidden={!open} aria-label="Story versions" className={`absolute top-full right-0 mt-2 w-64 rounded-md border p-1.5 ${light ? 'border-[#a78fbd] bg-[#fcfaff] text-[#412560] shadow-[0_14px_36px_#371c6928]' : 'border-[#574470] bg-[#171027] shadow-[0_14px_36px_#090611]'}`}>
-        {versions.map(({ id, label }) => <li key={id}>
-          <button type="button" aria-pressed={value === id} onClick={() => { onChange(id); close() }}
-            className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-sm px-3 text-left text-sm ${light ? `hover:bg-[#eee4fa] ${value === id ? 'bg-[#f0e7fa] text-[#412560]' : 'text-[#534365]'}` : `hover:bg-[#2d2044] ${value === id ? 'bg-[#26183e] text-[#f5eaff]' : 'text-[#d0beda]'}`}`}>
-            {label}
-            {value === id && <svg aria-hidden="true" className="shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="m3.5 8 3 3 6-6" stroke={light ? '#5d388a' : '#c7abff'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>}
-          </button>
-        </li>)}
-        <li className={`mt-1 border-t pt-1 ${light ? 'border-[#d7c7e6]' : 'border-[#574470]'}`}>
-          <a href={`${import.meta.env.BASE_URL}hero-lab/`}
-            className={`flex min-h-11 items-center rounded-sm px-3 text-sm ${light ? 'text-[#4f3177] hover:bg-[#eee4fa]' : 'text-[#e5d0ff] hover:bg-[#2d2044]'}`}>
-            Option 5 Hero Lab
-          </a>
-        </li>
-        <li>
-          <a href={`${import.meta.env.BASE_URL}share/deriv8-play-e-option-4.html`} download="deriv8-play-e-option-3.html"
-            className={`flex min-h-11 items-center rounded-sm px-3 text-sm ${light ? 'text-[#4f3177] hover:bg-[#eee4fa]' : 'text-[#e5d0ff] hover:bg-[#2d2044]'}`}>
-            Download Option 3 HTML
-          </a>
-        </li>
-      </ul>
-    </div>
-  )
 }
 
 const dotColumns = 43
@@ -484,8 +429,14 @@ function DotStory({ s, still, curved }: { s: number; still: boolean; curved: boo
 }
 
 export default function App() {
-  const [version, setVersion] = useState<Version>('enterprise-violet')
-  const isEnterprise = version === 'enterprise-violet' || version === 'enterprise-light' || version === 'enterprise-shader'
+  const [version, setVersion] = useState<Version>(() => {
+    const option = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('option')
+    return option === '13' ? 'path-orbit' : option === '12' ? 'path-home' : option === '11' ? 'narrative-rings' : option === '10' ? 'narrative-daylight' : option === '9' ? 'narrative-graphite' : option === '8' ? 'narrative-paper'
+      : option === '7' ? 'enterprise-daylight' : option === '6' ? 'enterprise-orbit' : 'enterprise-violet'
+  })
+  const orbit = version === 'enterprise-orbit' || version === 'enterprise-daylight'
+  const narrative = version === 'narrative-paper' || version === 'narrative-graphite' || version === 'narrative-daylight' || version === 'narrative-rings'
+  const isEnterprise = version === 'enterprise-violet' || version === 'enterprise-light' || version === 'enterprise-shader' || orbit || narrative || version === 'path-home' || version === 'path-orbit'
   const [s, setScroll] = useState(0)
   const [showHeroControls, setShowHeroControls] = useState(true)
   const [still, setStill] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -534,9 +485,15 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
+  if (version === 'path-home' || version === 'path-orbit') return <PathHome key={version} hybrid={version === 'path-orbit'} reducedMotion={still} versionControl={<VersionOptions value={version} onChange={changeVersion} light />} />
+  if (narrative) {
+    const rings = version === 'narrative-rings'
+    const tone = version === 'narrative-paper' ? 'paper' : version === 'narrative-daylight' || rings ? 'daylight' : 'graphite'
+    return <NarrativeHome key={version} tone={tone} rings={rings} reducedMotion={still} versionControl={<VersionOptions value={version} onChange={changeVersion} light={tone !== 'graphite'} />} />
+  }
   if (isEnterprise) {
-    const light = version === 'enterprise-light'
-    return <EnterpriseHome violet light={light} shader={version === 'enterprise-shader'} reducedMotion={still} versionControl={<VersionOptions value={version} onChange={changeVersion} light={light} />} />
+    const light = version === 'enterprise-light' || version === 'enterprise-daylight'
+    return <EnterpriseHome violet light={light} shader={version === 'enterprise-shader' || orbit} orbit={orbit} reducedMotion={still} versionControl={<VersionOptions value={version} onChange={changeVersion} light={light} />} />
   }
 
   return (

@@ -81,7 +81,7 @@ export default function LogoRings({ paused, still, rise = false }: { paused: boo
         <stop offset="0" stopColor="#9e8ce0" /><stop offset=".36" stopColor="#89b1f7" /><stop offset=".72" stopColor="#8cdfdb" /><stop offset="1" stopColor="#daf8ed" />
       </linearGradient>
       <linearGradient id="rings-line" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#5548c8" /><stop offset="1" stopColor="#23639c" />
+        <stop offset="0" style={{ stopColor: 'var(--ring-from, #5548c8)' }} /><stop offset="1" style={{ stopColor: 'var(--ring-to, #23639c)' }} />
       </linearGradient>
     </defs>
     <circle r={outer} pathLength="1" className="logo-ring" />

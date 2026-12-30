@@ -18,6 +18,7 @@ const options = {
   'narrative-rings': { name: 'Option 11 - Daylight Rings', fonts: ['instrument-sans'] },
   'path-home': { name: 'Option 12 - Pathline', fonts: ['host-grotesk', 'geist-mono'] },
   'path-orbit': { name: 'Option 13 - Orbit Trace', fonts: ['host-grotesk', 'geist-mono'] },
+  'narrative-rings-dark': { name: 'Option 14 - Rings Dark', fonts: ['instrument-sans'] },
 }
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : ['narrative-rings', 'enterprise-orbit', 'path-home', 'path-orbit']
 for (const id of wanted) assert(options[id], `Unknown or unsupported option "${id}". Choose from: ${Object.keys(options).join(', ')}`)

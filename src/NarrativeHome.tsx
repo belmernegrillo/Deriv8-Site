@@ -230,7 +230,7 @@ function RingsHero({ still, actions }: { still: boolean; actions: ReactNode }) {
   </section>
 }
 
-export default function NarrativeHome({ versionControl, tone, rings = false, reducedMotion = false }: { versionControl: ReactNode; tone: Tone; rings?: boolean; reducedMotion?: boolean }) {
+export default function NarrativeHome({ versionControl, tone, rings = false, dark = false, reducedMotion = false }: { versionControl: ReactNode; tone: Tone; rings?: boolean; dark?: boolean; reducedMotion?: boolean }) {
   const paper = tone !== 'graphite'
   const daylight = tone === 'daylight'
   const root = useRef<HTMLDivElement>(null)
@@ -245,10 +245,10 @@ export default function NarrativeHome({ versionControl, tone, rings = false, red
     <a href="#benchmarks" className={quiet}>See the benchmarks <Arrow /></a>
   </>
 
-  return <div id="enterprise-top" ref={root} className={`narrative tone-${tone} ${rings ? 'rings' : ''} bg-(--e-base) text-(color:--e-text) ${daylight ? 'overflow-x-clip' : ''}`}>
+  return <div id="enterprise-top" ref={root} className={`narrative tone-${tone} ${rings ? 'rings' : ''} ${dark ? 'dusk' : ''} bg-(--e-base) text-(color:--e-text) ${daylight ? 'overflow-x-clip' : ''}`}>
     <header className="sticky top-0 z-30 border-b border-(--e-line) bg-(--n-glass) backdrop-blur-md">
       <div className={`${shell} flex min-h-16 items-center justify-between gap-3`}>
-        <a href="#enterprise-top" className="inline-flex min-h-11 shrink-0 items-center" aria-label="Deriv8, back to top"><Deriv8Logo className="h-5" darkInk={paper} /></a>
+        <a href="#enterprise-top" className="inline-flex min-h-11 shrink-0 items-center" aria-label="Deriv8, back to top"><Deriv8Logo className="h-5" darkInk={paper && !dark} /></a>
         <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">{sections}</nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {versionControl}
@@ -375,7 +375,7 @@ export default function NarrativeHome({ versionControl, tone, rings = false, red
 
     <footer data-trace="" className="relative border-t border-(--e-line) bg-(--e-base) py-6">
       <div className={`${shell} flex flex-wrap items-center justify-between gap-x-5 gap-y-2`}>
-        <a href="#enterprise-top" className="flex min-h-11 items-center" aria-label="Deriv8, back to top"><Deriv8Logo className="h-4" darkInk={paper} /></a>
+        <a href="#enterprise-top" className="flex min-h-11 items-center" aria-label="Deriv8, back to top"><Deriv8Logo className="h-4" darkInk={paper && !dark} /></a>
         <p className="text-sm text-(color:--e-muted)">© {new Date().getFullYear()} Deriv8AGI Inc.</p>
         <a href="mailto:info@deriv8.ai" className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-(--e-lineAccent) underline-offset-4 hover:text-(color:--e-accent)">Contact us</a>
       </div>

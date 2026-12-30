@@ -21,9 +21,10 @@ function Page({ option }: { option: string }) {
   }, [])
   if (option === 'path-home' || option === 'path-orbit') return <PathHome hybrid={option === 'path-orbit'} reducedMotion={still} versionControl={null} />
   if (option.startsWith('narrative-')) {
-    const rings = option === 'narrative-rings'
+    const dark = option === 'narrative-rings-dark'
+    const rings = option === 'narrative-rings' || dark
     const tone = option === 'narrative-paper' ? 'paper' : option === 'narrative-graphite' ? 'graphite' : 'daylight'
-    return <NarrativeHome tone={tone} rings={rings} reducedMotion={still} versionControl={null} />
+    return <NarrativeHome tone={tone} rings={rings} dark={dark} reducedMotion={still} versionControl={null} />
   }
   const light = option === 'enterprise-daylight'
   return <EnterpriseHome violet light={light} shader orbit reducedMotion={still} versionControl={null} />

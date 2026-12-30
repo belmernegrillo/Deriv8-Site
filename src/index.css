@@ -715,6 +715,56 @@
   .ring-stage > div + div { width: 68vw; }
 }
 
+/* Option 14: Option 11 at dusk. Daylight's navy ink becomes the ground, and its pastels carry the light. */
+.tone-daylight.dusk {
+  --n-glass: #162341d9;
+  --n-second: #a9b3cc;
+  --e-base: #162341;
+  --e-surface: #1f2d54;
+  --e-panel: #1f2d54ed;
+  --e-panelRow: #28396a;
+  --e-panelInput: #c9c3ff14;
+  --e-panelShadow: #0a122880;
+  --e-node: #28396a;
+  --e-badge: #c9c3ff14;
+  --e-line: #ffffff24;
+  --e-lineSoft: #ffffff2e;
+  --e-lineStrong: #ffffff40;
+  --e-lineAccent: #ffffff8c;
+  --e-trace: #c9c3ff80;
+  --e-diagramGrid: #89b1f71f;
+  --e-text: #f6f8fc;
+  --e-muted: #c0c8dc;
+  --e-soft: #f6f8fc;
+  --e-accent: #c9c3ff;
+  --e-actionFill: #c9c3ff;
+  --e-actionText: #162341;
+  --e-actionHover: #ffe69a;
+  --e-hover: #ffffff14;
+  --e-success: #6fd6a8;
+  --e-result: #6fd6a814;
+  --e-resultLine: #6fd6a859;
+  --ring-from: #c9c3ff;
+  --ring-to: #89b1f7;
+}
+.tone-daylight.dusk .ink-band {
+  --n-second: #c0c8dc;
+  --e-base: #2b2772;
+  --e-accent: #ffd6b2;
+  --e-actionFill: #fff;
+}
+.tone-daylight.dusk .daylight-hero { background: linear-gradient(90deg, #162341, #1f2d54 55%, #2b2772); }
+.tone-daylight.dusk a[href="#demo"] { background: linear-gradient(90deg, #c9c3ff, #89b1f7); }
+.tone-daylight.dusk a[href="#demo"]:hover { background: var(--e-actionHover); }
+.tone-daylight.dusk img[alt="Play-E"] { filter: none; }
+.tone-daylight.dusk ::selection { color: #162341; }
+.dusk .logo-ring { stroke-opacity: .8; }
+.dusk .logo-disc { filter: drop-shadow(0 0 24px #b49cec4d); }
+.dusk .ring-stage { background: linear-gradient(115deg, #162341, #1f2d54 60%, #2b277288); }
+.dusk .ring-stage > div::before { border-color: #c9c3ff3d; }
+.dusk .ring-stage > div + div::before { border-color: #89b1f73d; }
+.dusk .ring-stage span { opacity: calc(.24 * min(1, var(--draw) * 3.3)); }
+
 /* Option 11: rules and outlines trace themselves as they scroll into view. `--trace` runs 0 to 1. */
 .rings [data-trace] {
   border-image: linear-gradient(90deg, var(--e-line) calc(var(--trace, 1) * 100%), transparent 0) 1;

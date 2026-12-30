@@ -435,7 +435,7 @@ export default function App() {
     return versions.find(({ label }) => label.startsWith(`Option ${asked} `))?.id ?? firstOption()
   })
   const orbit = version === 'enterprise-orbit' || version === 'enterprise-daylight'
-  const narrative = version === 'narrative-paper' || version === 'narrative-graphite' || version === 'narrative-daylight' || version === 'narrative-rings'
+  const narrative = version.startsWith('narrative-')
   const isEnterprise = version === 'enterprise-violet' || version === 'enterprise-light' || version === 'enterprise-shader' || orbit || narrative || version === 'path-home' || version === 'path-orbit'
   const [s, setScroll] = useState(0)
   const [showHeroControls, setShowHeroControls] = useState(true)
@@ -487,9 +487,11 @@ export default function App() {
 
   if (version === 'path-home' || version === 'path-orbit') return <PathHome key={version} hybrid={version === 'path-orbit'} reducedMotion={still} versionControl={<VersionOptions value={version} onChange={changeVersion} light />} />
   if (narrative) {
-    const rings = version === 'narrative-rings'
-    const tone = version === 'narrative-paper' ? 'paper' : version === 'narrative-daylight' || rings ? 'daylight' : 'graphite'
-    return <NarrativeHome key={version} tone={tone} rings={rings} reducedMotion={still} versionControl={<VersionOptions value={version} onChange={changeVersion} light={tone !== 'graphite'} />} />
+    // Option 14 is Option 11 on a dark ground.
+    const dark = version === 'narrative-rings-dark'
+    const rings = version === 'narrative-rings' || dark
+    const tone = version === 'narrative-paper' ? 'paper' : version === 'narrative-graphite' ? 'graphite' : 'daylight'
+    return <NarrativeHome key={version} tone={tone} rings={rings} dark={dark} reducedMotion={still} versionControl={<VersionOptions value={version} onChange={changeVersion} light={tone !== 'graphite' && !dark} />} />
   }
   if (isEnterprise) {
     const light = version === 'enterprise-light' || version === 'enterprise-daylight'

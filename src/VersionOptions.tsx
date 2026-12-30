@@ -13,6 +13,7 @@ export const versions = [
   { id: 'narrative-rings', label: 'Option 11 - Daylight Rings' },
   { id: 'path-home', label: 'Option 12 - Pathline' },
   { id: 'path-orbit', label: 'Option 13 - Orbit Trace' },
+  { id: 'narrative-rings-dark', label: 'Option 14 - Rings Dark' },
 ] as const
 export type Version = (typeof versions)[number]['id']
 
@@ -23,7 +24,9 @@ type Slot = { group: Group; index: number }
 
 // The menu order before anyone rearranges it. Each browser then keeps its own saved order.
 const firstTop: Version[] = ['narrative-rings', 'enterprise-orbit', 'path-home', 'path-orbit']
-const firstOrder: Order = { top: firstTop, other: versions.map(({ id }) => id).filter(id => !firstTop.includes(id)) }
+const firstOther: Version[] = ['narrative-daylight', 'narrative-rings-dark', 'enterprise-daylight', 'enterprise-shader', 'narrative-paper', 'enterprise-violet', 'enterprise-light', 'home', 'narrative-graphite']
+// Options added later, and not yet placed in either list, follow at the end.
+const firstOrder: Order = { top: firstTop, other: [...firstOther, ...versions.map(({ id }) => id).filter(id => !firstTop.includes(id) && !firstOther.includes(id))] }
 const orderKey = 'deriv8-option-order'
 
 /** The saved order. Unknown ids are dropped, and options added since it was saved join Other Explorations. */

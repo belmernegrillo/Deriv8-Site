@@ -22,7 +22,7 @@ type Order = Record<Group, Version[]>
 type Slot = { group: Group; index: number }
 
 // The menu order before anyone rearranges it. Each browser then keeps its own saved order.
-const firstTop: Version[] = ['path-orbit', 'path-home', 'narrative-rings']
+const firstTop: Version[] = ['narrative-rings', 'enterprise-orbit', 'path-home', 'path-orbit']
 const firstOrder: Order = { top: firstTop, other: versions.map(({ id }) => id).filter(id => !firstTop.includes(id)) }
 const orderKey = 'deriv8-option-order'
 

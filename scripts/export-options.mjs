@@ -1,5 +1,5 @@
 // Writes one self-contained HTML file per design option, for sharing by email.
-// Usage: node scripts/export-options.mjs [option-id ...]   (default: the three Top Options)
+// Usage: node scripts/export-options.mjs [option-id ...]   (default: the Top Options)
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -19,7 +19,7 @@ const options = {
   'path-home': { name: 'Option 12 - Pathline', fonts: ['host-grotesk', 'geist-mono'] },
   'path-orbit': { name: 'Option 13 - Orbit Trace', fonts: ['host-grotesk', 'geist-mono'] },
 }
-const wanted = process.argv.slice(2).length ? process.argv.slice(2) : ['path-orbit', 'path-home', 'narrative-rings']
+const wanted = process.argv.slice(2).length ? process.argv.slice(2) : ['narrative-rings', 'enterprise-orbit', 'path-home', 'path-orbit']
 for (const id of wanted) assert(options[id], `Unknown or unsupported option "${id}". Choose from: ${Object.keys(options).join(', ')}`)
 
 await mkdir('.figma', { recursive: true })

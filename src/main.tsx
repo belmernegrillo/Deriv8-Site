@@ -1,18 +1,24 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App'
-import HeroLab from './HeroLab'
+import { applyHead } from './site/head'
+import { basePath, metaOf, routeOf } from './site/site'
 import './index.css'
 
-// A published build sets the base to the site's full address (https://site/), so only its path is compared.
-const base = new URL(import.meta.env.BASE_URL, window.location.href).pathname
-const path = window.location.pathname.replace(/\/$/, '')
-const isHeroLab = path === `${base}hero-lab`
-// The internal CRM lives at /internal. It is not linked from the site and loads its own code only there.
-const Crm = path === `${base}internal` ? React.lazy(() => import('./internal/CrmPage')) : null
+// Each page loads only its own code. The published site already holds every public page's
+// content as HTML, which stays on screen until that code is ready to take over.
+const path = window.location.pathname.slice(basePath.length).replace(/\/$/, '')
+const route = routeOf(path)
+const hidden = path === 'internal' || path === 'hero-lab'
+const page = path === 'internal' ? import('./internal/CrmPage')   // The internal CRM. It is not linked from the site.
+  : path === 'hero-lab' ? import('./HeroLab')
+  : route.page === 'home' || route.page === 'missing' ? import('./App')
+  : import('./site/Pages').then(({ default: Pages }) => ({ default: () => <Pages route={route} /> }))
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    {Crm ? <React.Suspense fallback={null}><Crm /></React.Suspense> : isHeroLab ? <HeroLab /> : <App />}
-  </React.StrictMode>,
-)
+if (hidden) document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex, nofollow">')
+else applyHead(metaOf(route))
+
+page.then(({ default: Page }) => {
+  const root = document.getElementById('root')!
+  root.removeAttribute('data-prerendered')
+  ReactDOM.createRoot(root).render(<React.StrictMode><Page /></React.StrictMode>)
+})

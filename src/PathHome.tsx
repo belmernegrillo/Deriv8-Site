@@ -7,6 +7,8 @@ import { Arrow, Check, differentiators, heroDescription, process, promises, resu
 import { daylightPeople as team } from './NarrativeHome'
 import LogoRings, { ChapterRing } from './LogoRings'
 import { ease, wander } from './path-math'
+import Faq from './site/Faq'
+import { pageLink, site } from './site/site'
 
 /** True in Option 13, where the Play-E rings and Daylight palette join the path. */
 const Hybrid = createContext(false)
@@ -529,11 +531,18 @@ export default function PathHome({ versionControl, hybrid = false, reducedMotion
         </div>
       </section>
 
+      <section id="faq" tabIndex={-1} className="scroll-mt-24 pb-20 sm:pb-28">
+        <div className={shell}>
+          <Head index={5} label="Questions" title="Common questions. Plain answers.">What teams ask first about Play-E, deterministic AI, and how it works alongside LLMs.</Head>
+          <Faq className="mt-12 sm:mt-16" />
+        </div>
+      </section>
+
       <section id="demo" tabIndex={-1} data-span="" className="relative scroll-mt-24 overflow-x-clip bg-(--p-tint) py-20 sm:py-28">
         {sectionRing('left')}
         <div className={`${shell} relative`}>
           <div data-scroll-reveal="" className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
-            <p className={`${mono} mb-6 flex items-center gap-3`}><span className="text-(color:--e-text)">05</span><span aria-hidden="true" className="h-px w-8 bg-(--e-lineStrong)" />Request a demo</p>
+            <p className={`${mono} mb-6 flex items-center gap-3`}><span className="text-(color:--e-text)">06</span><span aria-hidden="true" className="h-px w-8 bg-(--e-lineStrong)" />Request a demo</p>
             <h2 className="text-[clamp(2.25rem,6.6vw,5.25rem)] leading-[.98] font-medium tracking-[-.045em] text-balance">Bring a workflow. <span className="text-(color:--p-second)">See Play-E run it.</span></h2>
             <p className={`${lead} mt-7 max-w-[46ch] text-balance`}>Tell us which process you’d like to make faster, more repeatable, or easier to audit. We’ll discuss what a pilot could measure.</p>
           </div>
@@ -545,8 +554,8 @@ export default function PathHome({ versionControl, hybrid = false, reducedMotion
             </Cell>)}
           </ol>
           <div className="mt-14 flex flex-col items-center text-center sm:mt-20">
-            <a href="mailto:info@deriv8.ai?subject=Play-E%20demo%20request" className={primary}>Email us to request a demo <Arrow diagonal /></a>
-            <p className="mt-4 text-sm text-(color:--e-muted)">Opens your email app · info@deriv8.ai</p>
+            <a href={pageLink('/contact', { subject: 'demo' })} className={primary}>Request a demo <Arrow diagonal /></a>
+            <p className="mt-4 text-sm text-(color:--e-muted)">Or email <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-(color:--e-text)">{site.email}</a></p>
           </div>
         </div>
       </section>
@@ -556,7 +565,7 @@ export default function PathHome({ versionControl, hybrid = false, reducedMotion
       <div className={`${shell} flex flex-wrap items-center justify-between gap-x-5 gap-y-2`}>
         <a href="#enterprise-top" className="flex min-h-11 items-center" aria-label="Deriv8, back to top"><Deriv8Logo className="h-4" darkInk /></a>
         <p className="text-sm text-(color:--e-muted)">© {new Date().getFullYear()} Deriv8AGI Inc.</p>
-        <a href="mailto:info@deriv8.ai" className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-(--e-lineStrong) underline-offset-4 hover:decoration-(--e-accent)">Contact us</a>
+        <a href={pageLink('/contact')} className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-(--e-lineStrong) underline-offset-4 hover:decoration-(--e-accent)">Contact us</a>
       </div>
     </footer>
   </div></Hybrid.Provider>

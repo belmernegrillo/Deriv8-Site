@@ -174,12 +174,12 @@
   background: radial-gradient(ellipse at 67% 55%, var(--e-surface), var(--e-base) 75%);
 }
 .orbit .prototype-hero p, .orbit a[href="#technology"] { color: var(--e-text); }
-.orbit .prototype-hero a[href="#benchmarks"], .orbit footer a[href^="mailto"],
+.orbit .prototype-hero a[href="#benchmarks"], .orbit footer a[href*="contact"],
 .orbit main section[id] p.uppercase, .orbit nav a:hover { color: var(--e-link); text-decoration-color: currentColor; }
-.orbit .prototype-hero a[href="#demo"], .orbit #demo a[href^="mailto"] {
+.orbit .prototype-hero a[href="#demo"], .orbit #demo a[data-demo] {
   background: linear-gradient(105deg, var(--e-accent), var(--e-link));
 }
-.orbit .prototype-hero a[href="#demo"]:hover, .orbit #demo a[href^="mailto"]:hover { background: var(--e-link); }
+.orbit .prototype-hero a[href="#demo"]:hover, .orbit #demo a[data-demo]:hover { background: var(--e-link); }
 .orbit [aria-controls="version-options"], .orbit #version-options {
   background: var(--e-base); color: var(--e-text); border-color: var(--e-lineAccent);
 }
@@ -302,7 +302,7 @@
   .midnight .hero-copy > div { max-width: none; }
 }
 .midnight .hero-copy p { line-height: 1.7; font-weight: 390; color: var(--e-muted); }
-.midnight .hero-copy a[href="#demo"], .midnight #demo a[href^="mailto"] {
+.midnight .hero-copy a[href="#demo"], .midnight #demo a[data-demo] {
   border-radius: 2rem;
   min-height: 3.15rem;
   padding-inline: 1.5rem;
@@ -397,7 +397,7 @@
 .daylight { background: linear-gradient(90deg, #fff, #f6f8fc, #e5e9ff) top / 100% 160px no-repeat, var(--e-base); }
 .daylight .prototype-hero img[alt="Play-E"] { filter: brightness(0) saturate(100%) invert(12%) sepia(24%) saturate(1570%) hue-rotate(182deg); }
 .daylight .prototype-hero p { color: var(--e-muted); }
-.daylight .prototype-hero a[href="#demo"], .daylight #demo a[href^="mailto"] {
+.daylight .prototype-hero a[href="#demo"], .daylight #demo a[data-demo] {
   background: linear-gradient(90deg, #5548c8, #23639c);
   border-radius: 9px;
 }
@@ -1230,3 +1230,103 @@
 @keyframes crm-fade { from { opacity: 0; } }
 @keyframes crm-drawer { from { transform: translateX(2.5rem); opacity: 0; } }
 @keyframes crm-rise { from { transform: translateY(.5rem); opacity: 0; } }
+
+/* ---- Questions: the list of questions and answers on each homepage ---- */
+.faq { max-width: 54rem; border-top: 1px solid var(--e-lineStrong); }
+.faq details { border-bottom: 1px solid var(--e-line); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  min-height: 4.25rem; padding: 1.125rem 0; cursor: pointer; list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary h3 { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.35; font-weight: 500; letter-spacing: -.015em; }
+.faq summary:hover h3 { color: var(--e-accent); }
+.faq summary > span { position: relative; flex: none; width: .875rem; height: .875rem; color: var(--e-muted); }
+.faq summary > span::before, .faq summary > span::after {
+  content: ''; position: absolute; inset: 50% 0 auto; height: 1.5px; margin-top: -.75px; background: currentColor; transition: transform .2s ease;
+}
+.faq summary > span::after { transform: rotate(90deg); }
+.faq details[open] summary > span::after { transform: none; }
+.faq details > p { max-width: 64ch; padding: 0 2.5rem 1.625rem 0; line-height: 1.65; color: var(--e-muted); }
+
+/* ---- Contact and Research: the pages beyond each option's homepage ---- */
+.pages { --radius: var(--n-radius, 999px); font-family: var(--font-sans); }
+.pages.orbit { --radius: .5rem; }
+.pages.narrative { --progress: 1; }
+.pages :focus-visible { outline: 2px solid var(--e-accent); outline-offset: 3px; }
+
+.pages .field { display: grid; gap: .5rem; align-content: start; font-size: .875rem; font-weight: 500; }
+.pages .field i { margin-left: .375rem; font-style: normal; font-weight: 400; color: var(--e-muted); }
+.pages .field :is(input, select, textarea) {
+  width: 100%; min-height: 3rem; padding: .625rem .875rem; border: 1px solid var(--e-lineStrong); border-radius: .625rem;
+  background: var(--e-base); color: var(--e-text); font-size: 1rem; font-weight: 400; line-height: 1.5;
+}
+.pages .field textarea { min-height: 9rem; resize: vertical; }
+.pages .field select {
+  appearance: none; padding-right: 2.5rem;
+  background: var(--e-base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a8f9c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center;
+}
+.pages .field ::placeholder { color: var(--e-muted); opacity: .8; }
+.pages .field :is(input, select, textarea):hover { border-color: var(--e-lineAccent); }
+.pages .field :is(input, select, textarea):focus-visible { outline-offset: 1px; border-color: var(--e-accent); }
+
+/* An article's text. The markup comes from scripts/import-article.py. */
+.article-body { max-width: 44rem; font-size: 1.0625rem; line-height: 1.7; }
+.article-body > * + * { margin-top: 1.25rem; }
+.article-body :is(p, li) { color: color-mix(in srgb, var(--e-text) 84%, var(--e-muted)); }
+.article-body :is(strong, h2, h3) { color: var(--e-text); }
+.article-body strong { font-weight: 600; }
+.article-body a { text-decoration: underline; text-decoration-color: var(--e-lineAccent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.article-body a:hover { color: var(--e-accent); }
+.article-body .lead { font-size: clamp(1.1875rem, 2vw, 1.375rem); line-height: 1.5; color: var(--e-text); }
+.article-body h2 {
+  margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--e-line); scroll-margin-top: 1.5rem;
+  font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.15; font-weight: 500; letter-spacing: -.025em; text-wrap: balance;
+}
+.article-body h3 { margin-top: 2.25rem; scroll-margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.3; font-weight: 500; letter-spacing: -.015em; }
+.article-body .small { font-size: .875rem; line-height: 1.55; color: var(--e-muted); }
+.article-body .points { display: grid; gap: 1rem; margin-block: 1.75rem; counter-reset: point; list-style: none; }
+.article-body .points li { position: relative; padding-left: 2.75rem; }
+.article-body .points li::before {
+  content: ''; position: absolute; top: .72em; left: .5rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--e-accent);
+}
+.article-body ol.points li { counter-increment: point; }
+.article-body ol.points li::before {
+  content: counter(point, decimal-leading-zero); top: .2em; left: 0; width: auto; height: auto; border-radius: 0; background: none;
+  font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--e-accent);
+}
+.article-body .points li > strong { display: block; }
+.article-body .points li > p { margin-top: .125rem; }
+.article-body .refs { padding-left: 1.75rem; list-style: decimal; font-size: .9375rem; line-height: 1.6; }
+.article-body .refs li { padding-left: .375rem; }
+.article-body .refs li + li { margin-top: .75rem; }
+.article-body .refs li::marker { color: var(--e-muted); font-variant-numeric: tabular-nums; }
+.article-body blockquote {
+  margin-block: 2.5rem; padding-left: 1.5rem; border-left: 2px solid var(--e-accent);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem); line-height: 1.35; letter-spacing: -.015em; text-wrap: balance;
+}
+.article-body blockquote p { color: var(--e-text); }
+.article-body aside, .article-body .closing {
+  margin-block: 2.25rem; padding: 1.5rem; border: 1px solid var(--e-line); border-radius: .875rem; background: var(--e-surface);
+}
+.article-body :is(aside, .closing) > * + * { margin-top: .875rem; }
+.article-body .label { font-size: .875rem; font-weight: 500; color: var(--e-accent); }
+.article-body .about { font-size: .9375rem; line-height: 1.6; }
+.article-body .closing { margin-top: 3rem; border-color: var(--e-lineStrong); }
+.article-body .closing p:first-child { font-size: 1.1875rem; line-height: 1.5; color: var(--e-text); }
+.article-body .closing-line { font-weight: 500; color: var(--e-text); }
+/* Diagrams are drawn for a light page, so they sit on a light plate in every look. */
+.article-body figure { margin-block: 2.25rem; padding: 1rem; border: 1px solid var(--e-line); border-radius: .875rem; background: #fff; }
+.article-body figure svg { display: block; width: 100%; height: auto; }
+.article-body figcaption { margin-top: .75rem; font-size: .8125rem; line-height: 1.5; text-align: center; color: #5a6072; }
+.article-body .table-scroll { margin-block: 1.75rem; overflow-x: auto; border: 1px solid var(--e-line); border-radius: .875rem; }
+.article-body table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; text-align: left; }
+.article-body :is(th, td) { padding: .75rem 1rem; vertical-align: top; border-bottom: 1px solid var(--e-line); }
+.article-body th { font-size: .8125rem; font-weight: 500; color: var(--e-muted); background: var(--e-surface); }
+.article-body td { color: color-mix(in srgb, var(--e-text) 84%, var(--e-muted)); }
+.article-body tbody tr:last-child td { border-bottom: 0; }
+.article-body tr.mark td { background: var(--e-hover); color: var(--e-text); }
+.article-body .badge { display: inline-block; padding: .0625rem .5rem; border: 1px solid var(--e-lineStrong); border-radius: 999px; font-size: .8125rem; white-space: nowrap; }
+
+/* Until a page's code takes over, its prepared HTML holds still, so motion starts once. */
+#root[data-prerendered] *, #root[data-prerendered] *::before, #root[data-prerendered] *::after { animation-play-state: paused !important; }

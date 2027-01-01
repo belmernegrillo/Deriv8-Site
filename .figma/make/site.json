@@ -1,7 +1,11 @@
 {
-  "description": "An interactive scroll story traces how random lightning becomes learned paths, branching networks, traceable steps, and harvested energy, with reduced-motion support.",
+  "title": "Deriv8 Play-E | Deterministic AI for Enterprise Workflows",
+  "description": "Play-E learns how your teams work, then runs those workflows on demand. Get repeatable answers you can trace to the source, without using an LLM for the data work.",
   "robots": {
-    "index": false
+    "index": true
+  },
+  "openGraph": {
+    "image": "https://deriv8.ai/deriv8/social-card.png"
   },
   "accessibility": {
     "addBypassLinks": false,

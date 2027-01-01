@@ -1,0 +1,42 @@
+{
+  "words": 2601,
+  "minutes": 11,
+  "sections": [
+    {
+      "id": "foreword",
+      "title": "Foreword"
+    },
+    {
+      "id": "introduction-the-wrong-race",
+      "title": "Introduction: The Wrong Race"
+    },
+    {
+      "id": "fifty-years-at-the-threshold",
+      "title": "I. Fifty Years at the Threshold"
+    },
+    {
+      "id": "the-dilemma-defined",
+      "title": "II. The Dilemma Defined"
+    },
+    {
+      "id": "the-missing-safeguards",
+      "title": "III. The Missing Safeguards"
+    },
+    {
+      "id": "what-does-it-mean-to-be-conscious",
+      "title": "IV. What Does It Mean to Be Conscious?"
+    },
+    {
+      "id": "consciousness-as-safeguard",
+      "title": "V. Consciousness as Safeguard"
+    },
+    {
+      "id": "the-framework-from-control-to-mentorship",
+      "title": "VI. The Framework: From Control to Mentorship"
+    },
+    {
+      "id": "references-further-reading",
+      "title": "References & Further Reading"
+    }
+  ]
+}

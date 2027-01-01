@@ -5,6 +5,8 @@ import { PlayEBrand, ShaderAmbiance } from './ShaderAmbiance'
 import LiveCircleShader, { hasCircleWebGPU } from './LiveCircleShader'
 import { softCircleEffects } from './circle-effects'
 import OrbitAmbiance from './OrbitAmbiance'
+import Faq from './site/Faq'
+import { pageLink, site } from './site/site'
 
 const navigation = [
   ['Technology', '#technology'], ['Solutions', '#solutions'], ['Benchmarks', '#benchmarks'], ['Company', '#company'],
@@ -372,13 +374,22 @@ export default function EnterpriseHome({ versionControl, violet = false, light =
         </div>
       </section>
 
+      <section id="faq" tabIndex={-1} className={section}>
+        <div className={`${layout} grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>
+          <div data-scroll-reveal=""><Eyebrow>Questions</Eyebrow><h2 className={title}>Common questions. Plain answers.</h2>
+            <p className={`${copy} mt-5`}>What teams ask first about Play-E, deterministic AI, and how it works alongside LLMs.</p>
+          </div>
+          <Faq />
+        </div>
+      </section>
+
       <section id="demo" tabIndex={-1} className={`${section} bg-[radial-gradient(ellipse_at_90%_60%,var(--e-demoGlow),transparent_65%)]`}>
         {!orbit && (shader ? <ShaderAmbiance scene="demo" /> : dotted && <DotBackdrop edge />)}
         <div className={`${layout} grid gap-8 lg:grid-cols-[1fr_.87fr] lg:gap-16`}>
           <div data-scroll-reveal="" className="self-start"><Eyebrow>Request a demo</Eyebrow><h2 className={shader ? posterTitle : title}>Bring a workflow. See Play-E run it.</h2>
             <p className={`${copy} mt-5 max-w-[45ch]`}>Tell us which process you’d like to make faster, more repeatable, or easier to audit. We’ll discuss what a pilot could measure.</p>
-            <a href="mailto:info@deriv8.ai?subject=Play-E%20demo%20request" className={`${action} mt-6`}>Email us to request a demo <Arrow diagonal /></a>
-            <p className="mt-3 text-sm text-(color:--e-muted)">Opens your email app · info@deriv8.ai</p>
+            <a href={pageLink('/contact', { subject: 'demo' })} data-demo="" className={`${action} mt-6`}>Request a demo <Arrow diagonal /></a>
+            <p className="mt-3 text-sm text-(color:--e-muted)">Or email <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-(color:--e-text)">{site.email}</a></p>
           </div>
           <ol className="divide-y divide-(--e-lineStrong) border-y border-(--e-lineStrong)">
             {process.map(([label, note], i) => <li key={label} data-scroll-reveal="" className="flex gap-4 py-4 sm:py-5">
@@ -393,7 +404,7 @@ export default function EnterpriseHome({ versionControl, violet = false, light =
       <div className={`${layout} flex flex-wrap items-center justify-between gap-x-5 gap-y-2`}>
         <a href="#enterprise-top" className="flex min-h-11 items-center" aria-label="Deriv8, back to top"><Deriv8Logo className="h-4" darkInk={light} /></a>
         <p className="text-sm text-(color:--e-muted)">© {new Date().getFullYear()} Deriv8AGI Inc.</p>
-        <a href="mailto:info@deriv8.ai" className="inline-flex min-h-11 items-center text-sm font-medium text-(color:--e-accent) underline underline-offset-4">Contact us</a>
+        <a href={pageLink('/contact')} className="inline-flex min-h-11 items-center text-sm font-medium text-(color:--e-accent) underline underline-offset-4">Contact us</a>
       </div>
     </footer>
   </div>

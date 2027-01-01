@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
+import prerender from './seo/prerender'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -22,6 +23,8 @@ export default defineConfig(({ mode }) => {
 react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
+      // Writes each public page as finished HTML for search engines and AI assistants.
+      prerender({ index: siteConfiguration.robots?.index !== false }),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),
       figmaMissedUpdateReload(),

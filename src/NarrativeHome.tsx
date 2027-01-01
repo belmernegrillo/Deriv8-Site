@@ -11,6 +11,8 @@ import {
   Arrow, Check, ExecutionDiagram, Portrait,
   differentiators, heroDescription, people, process, promises, results, solutions,
 } from './EnterpriseHome'
+import Faq from './site/Faq'
+import { pageLink, site } from './site/site'
 
 // Options 10 and later: the wider team. Options 3-9 keep the shared three-person list.
 export const daylightPeople = [
@@ -23,12 +25,13 @@ export const daylightPeople = [
 // Paper and Daylight share the editorial layout. Daylight adds Option 7's palette and circles.
 type Tone = 'paper' | 'graphite' | 'daylight'
 
-// The page reads as five chapters. The header and each chapter marker use this order.
+// The page reads as six chapters. The header and each chapter marker use this order.
 const chapters = [
   { id: 'technology', label: 'Technology' },
   { id: 'solutions', label: 'Solutions' },
   { id: 'benchmarks', label: 'Benchmarks' },
   { id: 'company', label: 'Company' },
+  { id: 'faq', label: 'Questions' },
   { id: 'demo', label: 'Request a demo' },
 ] as const
 const steps = ['Observe', 'Capture', 'Generalize', 'Execute'] as const
@@ -355,13 +358,18 @@ export default function NarrativeHome({ versionControl, tone, rings = false, dar
         </div>
       </Chapter>
 
-      <Chapter index={4} tone={tone} rings={rings} band>
+      <Chapter index={4} tone={tone} rings={rings}>
+        <Intro tone={tone} title="Common questions. Plain answers.">What teams ask first about Play-E, deterministic AI, and how it works alongside LLMs.</Intro>
+        <Faq className="mt-12" />
+      </Chapter>
+
+      <Chapter index={5} tone={tone} rings={rings} band>
         <div className="grid gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
           <div data-scroll-reveal="">
             <Heading>Bring a workflow. See Play-E run it.</Heading>
             <p className={`${lead} mt-5 max-w-[46ch]`}>Tell us which process you’d like to make faster, more repeatable, or easier to audit. We’ll discuss what a pilot could measure.</p>
-            <a href="mailto:info@deriv8.ai?subject=Play-E%20demo%20request" className={`${primary} mt-8`}>Email us to request a demo <Arrow diagonal /></a>
-            <p className="mt-3 text-sm text-(color:--e-muted)">Opens your email app · info@deriv8.ai</p>
+            <a href={pageLink('/contact', { subject: 'demo' })} data-demo="" className={`${primary} mt-8`}>Request a demo <Arrow diagonal /></a>
+            <p className="mt-3 text-sm text-(color:--e-muted)">Or email <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-(color:--e-text)">{site.email}</a></p>
           </div>
           <ol data-trace="strong" className="divide-y divide-(--e-line) border-y border-(--e-lineStrong)">
             {process.map(([label, note], i) => <li key={label} data-scroll-reveal="" data-trace="" className="flex gap-5 py-5">
@@ -377,7 +385,7 @@ export default function NarrativeHome({ versionControl, tone, rings = false, dar
       <div className={`${shell} flex flex-wrap items-center justify-between gap-x-5 gap-y-2`}>
         <a href="#enterprise-top" className="flex min-h-11 items-center" aria-label="Deriv8, back to top"><Deriv8Logo className="h-4" darkInk={paper && !dark} /></a>
         <p className="text-sm text-(color:--e-muted)">© {new Date().getFullYear()} Deriv8AGI Inc.</p>
-        <a href="mailto:info@deriv8.ai" className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-(--e-lineAccent) underline-offset-4 hover:text-(color:--e-accent)">Contact us</a>
+        <a href={pageLink('/contact')} className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-(--e-lineAccent) underline-offset-4 hover:text-(color:--e-accent)">Contact us</a>
       </div>
     </footer>
   </div>

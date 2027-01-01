@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Superintelligence Dilemma - Superintelligence Magazine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Jost:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ─────────────────────────────────────────────────────────────
+   THE MAGAZINE COLORS
+   Primary dark : #1e3a2f  (deep forest green)
+   Accent warm  : #c9762a  (burnt sienna / amber)
+   Accent cool  : #6b4e8a  (muted violet)
+   Alert        : #a62b2b  (deep crimson)
+   Page bg      : #f8f5ee  (warm off-white)
+   Warm tint    : #f0ece0  (parchment)
+   Rule         : #cec9be  (taupe rule)
+   Shell bg     : #9fa99a  (sage grey)
+───────────────────────────────────────────────────────────── */
+:root {
+  --ink:   #1a1a1a;
+  --mid:   #3d3d3d;
+  --muted: #6f7069;
+  --rule:  #cec9be;
+  --cream: #f8f5ee;
+  --warm:  #f0ece0;
+  --accent:#a62b2b;
+  --forest:#1e3a2f;
+  --sienna:#c9762a;
+  --violet:#6b4e8a;
+}
+
+html { background: #163322; }
+body { font-family: "Libre Baskerville", Georgia, serif; color: #1a1a1a; background: #9fa99a; padding: 40px 0; max-width: 1020px; margin: 0 auto; }
+.page { width: 900px; margin: 0 auto 60px; background: #f8f5ee; box-shadow: 0 4px 40px rgba(0,0,0,0.32); }
+
+/* COVER */
+.cover { width: 900px; min-height: 640px; background: #1e3a2f; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 56px; }
+.cover-kicker { font-family: "Jost", sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #c9762a; margin-bottom: 20px; position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; }
+.cover-kicker::before { content: ""; display: block; width: 30px; height: 1.5px; background: #c9762a; }
+.cover-title { font-family: "Cormorant Garamond", serif; font-size: 74px; font-weight: 700; line-height: 0.95; color: #fff; position: relative; z-index: 2; margin-bottom: 8px; }
+.cover-title em { color: #c9762a; font-style: italic; }
+.cover-subtitle { font-family: "Cormorant Garamond", serif; font-size: 19px; font-weight: 300; font-style: italic; color: rgba(255,255,255,0.72); position: relative; z-index: 2; margin-bottom: 12px; max-width: 580px; line-height: 1.55; margin-top: 10px; }
+.cover-tag { font-family: "Jost", sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 2px; color: #c9762a; position: relative; z-index: 2; margin-bottom: 28px; }
+.cover-meta { font-family: "Jost", sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 2px; color: rgba(255,255,255,0.42); position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px; }
+.cover-bg { position: absolute; inset: 0; z-index: 1; }
+
+/* ARTICLE PAGES */
+.article-page { padding: 56px; }
+.article-page + .article-page { border-top: 3px solid #1e3a2f; }
+.section-label { font-family: "Jost", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #a62b2b; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+.section-label::after { content: ""; flex: 1; height: 1px; background: #cec9be; }
+.lead { font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 400; line-height: 1.55; color: #3d3d3d; margin-bottom: 28px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+p { font-size: 13.5px; line-height: 1.82; margin-bottom: 14px; color: #1a1a1a; }
+h2 { font-family: "Cormorant Garamond", serif; font-size: 26px; font-weight: 700; margin: 28px 0 14px; line-height: 1.2; color: #1e3a2f; }
+h2:first-child { margin-top: 0; }
+h3 { font-family: "Jost", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; margin: 22px 0 10px; color: #1e3a2f; }
+.pull-quote { grid-column: 1 / -1; border-top: 3px solid #1e3a2f; border-bottom: 1px solid #cec9be; padding: 28px 0 24px; margin: 10px 0; }
+.pull-quote p { font-family: "Cormorant Garamond", serif; font-size: 28px; font-weight: 600; font-style: italic; line-height: 1.35; color: #1e3a2f; text-align: center; margin: 0; }
+.closing-box { background: #1e3a2f; color: #fff; padding: 40px 48px; margin-top: 48px; }
+.closing-box p { color: rgba(255,255,255,0.85); font-size: 14px; margin-bottom: 12px; }
+.closing-box p:last-child { margin-bottom: 0; }
+.closing-line { font-family: "Cormorant Garamond", serif; font-size: 30px; font-style: italic; color: #c9762a !important; margin-top: 24px !important; }
+.about-box { border: 1px solid #cec9be; padding: 24px 28px; margin-top: 40px; background: #f0ece0; }
+.about-label { font-family: "Jost", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #6f7069; margin-bottom: 10px; }
+.about-box p { font-size: 12px; color: #3d3d3d; margin-bottom: 6px; }
+.page-footer { display: flex; justify-content: space-between; align-items: center; padding: 16px 56px; border-top: 1px solid #cec9be; font-family: "Jost", sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #6f7069; }
+.drop-cap::first-letter { font-family: "Cormorant Garamond", serif; font-size: 72px; font-weight: 700; float: left; line-height: 0.75; margin: 4px 8px 0 0; color: #1e3a2f; }
+.full-width { grid-column: 1 / -1; }
+.highlight-box { background: #1e3a2f; color: #fff; padding: 24px 28px; margin: 20px 0; border-left: 4px solid #c9762a; }
+.highlight-box .hl-label { font-family: "Jost", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #c9762a; margin-bottom: 10px; }
+.highlight-box p { color: rgba(255,255,255,0.85); font-size: 13px; margin-bottom: 8px; }
+.highlight-box p:last-child { margin-bottom: 0; }
+.svgblock { width: 100%; margin: 16px 0; }
+em { font-style: italic; }
+strong { font-weight: 700; }
+.stage-list { margin: 16px 0; }
+.stage-item { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+.stage-num { font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 700; color: #c9762a; line-height: 1; flex-shrink: 0; width: 32px; }
+.stage-body strong { font-family: "Jost", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; display: block; color: #1e3a2f; margin-bottom: 3px; }
+.stage-body p { margin: 0; font-size: 13px; }
+.ref-section { margin-top: 20px; }
+.ref-category { font-family: "Jost", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #a62b2b; margin: 14px 0 8px; }
+.ref-item { font-size: 11.5px; line-height: 1.65; color: #3d3d3d; margin-bottom: 8px; padding-left: 14px; border-left: 2px solid #cec9be; }
+.ref-item a { color: #1e3a2f; }
+.img-caption { font-family: "Jost", sans-serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #6f7069; text-align: center; margin-top: -10px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="page cover">
+  <svg class="cover-bg" viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="rg1" cx="68%" cy="28%" r="60%">
+        <stop offset="0%" stop-color="#2d5c45" stop-opacity="0.82"/>
+        <stop offset="100%" stop-color="#1e3a2f" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rg2" cx="18%" cy="82%" r="42%">
+        <stop offset="0%" stop-color="#6b4e8a" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#1e3a2f" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="900" height="640" fill="#1e3a2f"/>
+    <rect width="900" height="640" fill="url(#rg1)"/>
+    <rect width="900" height="640" fill="url(#rg2)"/>
+    <!-- Neural web -->
+    <g opacity="0.11" stroke="#c9762a" stroke-width="1.1" fill="none">
+      <line x1="648" y1="218" x2="758" y2="128"/><line x1="648" y1="218" x2="818" y2="238"/>
+      <line x1="648" y1="218" x2="768" y2="348"/><line x1="648" y1="218" x2="538" y2="108"/>
+      <line x1="648" y1="218" x2="508" y2="298"/><line x1="648" y1="218" x2="588" y2="378"/>
+      <line x1="758" y1="128" x2="818" y2="238"/><line x1="818" y1="238" x2="768" y2="348"/>
+      <line x1="538" y1="108" x2="758" y2="128"/><line x1="508" y1="298" x2="588" y2="378"/>
+      <line x1="508" y1="298" x2="768" y2="348"/>
+    </g>
+    <g opacity="0.33">
+      <circle cx="648" cy="218" r="27" fill="#c9762a"/>
+      <text x="648" y="224" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#1e3a2f" text-anchor="middle">E-TOC</text>
+      <circle cx="758" cy="128" r="11" fill="#fff" opacity="0.5"/>
+      <circle cx="818" cy="238" r="11" fill="#fff" opacity="0.5"/>
+      <circle cx="768" cy="348" r="11" fill="#fff" opacity="0.5"/>
+      <circle cx="538" cy="108" r="11" fill="#fff" opacity="0.5"/>
+      <circle cx="508" cy="298" r="11" fill="#6b4e8a" opacity="0.75"/>
+      <circle cx="588" cy="378" r="11" fill="#fff" opacity="0.5"/>
+    </g>
+    <text x="760" y="112" font-family="Libre Baskerville,serif" font-size="9.5" fill="rgba(255,255,255,0.35)" text-anchor="middle">Awareness</text>
+    <text x="838" y="236" font-family="Libre Baskerville,serif" font-size="9.5" fill="rgba(255,255,255,0.35)" text-anchor="start">Empathy</text>
+    <text x="776" y="366" font-family="Libre Baskerville,serif" font-size="9.5" fill="rgba(255,255,255,0.35)" text-anchor="middle">Wisdom</text>
+    <text x="526" y="93" font-family="Libre Baskerville,serif" font-size="9.5" fill="rgba(255,255,255,0.35)" text-anchor="middle">Identity</text>
+    <text x="470" y="296" font-family="Libre Baskerville,serif" font-size="9.5" fill="rgba(201,118,42,0.75)" text-anchor="end">Emotion</text>
+    <text x="576" y="396" font-family="Libre Baskerville,serif" font-size="9.5" fill="rgba(255,255,255,0.35)" text-anchor="middle">Conscience</text>
+    <text x="28" y="580" font-family="Cormorant Garamond,serif" font-size="560" font-weight="700" fill="rgba(255,255,255,0.017)" dominant-baseline="auto">C</text>
+  </svg>
+
+  <div class="cover-kicker">Superintelligence Magazine · Position Paper</div>
+  <div class="cover-title">The Super<br><em>intelligence</em><br>Dilemma</div>
+  <div class="cover-subtitle">Why Consciousness May Be the Missing Ingredient for Safe Artificial Superintelligence</div>
+  <div class="cover-tag">Deriv8superintelligence™ · Executive Theory of Consciousness (ETOC)™</div>
+  <div class="cover-meta">Steve Elan Taylor &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Based on Independent Research for a paper for The Science of Consciousness Conference</div>
+</div>
+
+<!-- ══════════════════════════════ PAGE 2: FOREWORD + INTRO ══════════════════════════════ -->
+<div class="page article-page">
+  <div class="section-label" style="font-size:13px;">Feature</div>
+  <p class="lead drop-cap">Every day, thousands of engineers and research scientists are competing to architect the world's most powerful artificial intelligence. Whether we label it Artificial General Intelligence (AGI) or Superintelligence, the goal remains the same: a system that achieves a higher level of cognition than found in any human being.</p>
+
+  <div class="two-col">
+    <div>
+      <h2>Foreword</h2>
+      <p>I spent approximately eighteen months conducting intensive research into the nature of consciousness, a pursuit that became urgent once I recognized that the architecture I was developing carried the potential to evolve into a superintelligent system. Throughout that period, Claude, ChatGPT, and Perplexity served as my daily research companions. We moved at what I can only describe as 'the speed of my mind'-the maximum sustainable pace at which I can synthesize and connect ideas. Together we assembled fragments of research, data, and theory the way one fits together pieces of a puzzle.</p>
+      <p>The driving purpose was straightforward, if sobering: to understand biological consciousness deeply enough to begin identifying how humanity might protect itself from the very thing I was building.</p>
+      <p>As this article is one of four written for Superintelligence Magazine, a more complete explanation of the Executive Theory of Consciousness (ETOC)™-is handled by the companion articles. I am also writing an entire book on Consciousness, and a second engineering-oriented book describing how empathy and wisdom can be designed into AI. Neither subject is trivial. They both need an entire book to explain.</p>
+
+      <div class="highlight-box">
+        <div class="hl-label">The Author's Journey</div>
+        <p>My fascination with the mind began in the 1960s, sparked by a science-fiction story that led me to ask: <em>What does the human brain do that no other brain on the planet can accomplish?</em></p>
+        <p>This curiosity followed me to the Cooper Union for the Advancement of Science and Art in New York City in the 1970s, where I spent hours debating the nature of consciousness. For the last forty years, I have worked at the intersection of neurology, neural networks, computer architecture, robotics, and AI.</p>
+      </div>
+    </div>
+
+    <div>
+      <h2>Introduction: The Wrong Race</h2>
+      <p>As we strive toward superintelligence using today's neural-network-based AI systems, our current path relies heavily on sheer brute force. Under the prevailing paradigm of "scaling laws," the belief is that as neural networks grow in size and data, the resulting systems will grow proportionally in intelligence.</p>
+      <p>This is driving a race to build increasingly massive data centers housing Large Language Models, growing toward clusters with upwards of a million specialized chips for matrix multiplication. Yet, as many thought leaders have recently voiced, <strong>scale alone is not the answer</strong> to achieving superintelligence.</p>
+      <p>This article presents the first in a two-part framework for creating Artificial Superintelligence. It offers a concrete definition of consciousness based on a theory called <strong>Executive Theory of Consciousness (ETOC)™</strong>. Beyond its implications for AI and AGI, E-TOC offers a new lens for understanding human behavior, suggesting fresh therapeutic approaches for conditions including PTSD, stroke recovery, and anxiety disorders.</p>
+
+      <!-- ILLUSTRATION 1: Brain vs Data Center -->
+      <svg class="svgblock" viewBox="0 0 380 215" xmlns="http://www.w3.org/2000/svg">
+        <rect width="380" height="215" fill="#f0ece0" rx="5"/>
+        <text x="190" y="17" font-family="Jost,sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#6f7069" text-anchor="middle">TWO PATHS TO INTELLIGENCE</text>
+
+        <!-- LEFT: Brain (organic) -->
+        <g transform="translate(14,24)">
+          <ellipse cx="72" cy="64" rx="58" ry="50" fill="none" stroke="#1e3a2f" stroke-width="1.5"/>
+          <path d="M72,16 Q77,46 75,82 Q73,107 72,116" stroke="#1e3a2f" stroke-width="1" fill="none" stroke-dasharray="3,2"/>
+          <path d="M28,46 Q43,35 57,46 Q70,35 83,46 Q97,35 112,46" stroke="#1e3a2f" stroke-width="1.2" fill="none"/>
+          <path d="M20,64 Q36,53 50,64 Q64,53 78,64 Q92,53 106,64 Q120,53 130,64" stroke="#1e3a2f" stroke-width="1.2" fill="none"/>
+          <path d="M26,84 Q42,73 56,84 Q70,73 85,84 Q100,73 114,84" stroke="#1e3a2f" stroke-width="1.2" fill="none"/>
+          <path d="M36,102 Q52,91 66,102 Q80,91 96,102" stroke="#1e3a2f" stroke-width="1.2" fill="none"/>
+          <ellipse cx="50" cy="44" rx="17" ry="9" fill="#c9762a" opacity="0.14"/>
+          <text x="72" y="138" font-family="Cormorant Garamond,serif" font-size="12" font-weight="600" fill="#1e3a2f" text-anchor="middle">Human Brain</text>
+          <text x="72" y="152" font-family="Jost,sans-serif" font-size="8" fill="#6f7069" text-anchor="middle">~20 watts · self-aware</text>
+          <text x="72" y="163" font-family="Jost,sans-serif" font-size="8" fill="#6f7069" text-anchor="middle">empathic · conscious</text>
+        </g>
+
+        <line x1="190" y1="28" x2="190" y2="180" stroke="#cec9be" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="190" y="108" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700" fill="#cec9be" text-anchor="middle">vs</text>
+
+        <!-- RIGHT: Data center (geometric) -->
+        <g transform="translate(200,24)">
+          <rect x="8" y="4" width="140" height="126" fill="#1e3a2f" rx="4" opacity="0.07"/>
+          <rect x="16" y="10" width="124" height="13" rx="2" fill="#1e3a2f" opacity="0.22"/>
+          <rect x="16" y="26" width="124" height="13" rx="2" fill="#1e3a2f" opacity="0.22"/>
+          <rect x="16" y="42" width="124" height="13" rx="2" fill="#1e3a2f" opacity="0.22"/>
+          <rect x="16" y="58" width="124" height="13" rx="2" fill="#1e3a2f" opacity="0.22"/>
+          <rect x="16" y="74" width="124" height="13" rx="2" fill="#1e3a2f" opacity="0.22"/>
+          <rect x="16" y="90" width="124" height="13" rx="2" fill="#1e3a2f" opacity="0.22"/>
+          <rect x="16" y="106" width="124" height="13" rx="2" fill="#1e3a2f" opacity="0.22"/>
+          <circle cx="128" cy="16" r="3" fill="#c9762a" opacity="0.7"/>
+          <circle cx="128" cy="32" r="3" fill="#c9762a" opacity="0.4"/>
+          <circle cx="128" cy="48" r="3" fill="#c9762a" opacity="0.7"/>
+          <circle cx="128" cy="64" r="3" fill="#6b4e8a" opacity="0.65"/>
+          <circle cx="128" cy="80" r="3" fill="#c9762a" opacity="0.5"/>
+          <circle cx="128" cy="96" r="3" fill="#c9762a" opacity="0.7"/>
+          <circle cx="128" cy="112" r="3" fill="#6b4e8a" opacity="0.5"/>
+          <text x="78" y="148" font-family="Cormorant Garamond,serif" font-size="12" font-weight="600" fill="#1e3a2f" text-anchor="middle">Data Center</text>
+          <text x="78" y="162" font-family="Jost,sans-serif" font-size="8" fill="#6f7069" text-anchor="middle">millions of chips · no self</text>
+          <text x="78" y="173" font-family="Jost,sans-serif" font-size="8" fill="#a62b2b" text-anchor="middle">no empathy · no wisdom</text>
+        </g>
+      </svg>
+      <p class="img-caption">The human brain achieves more with ~20 watts than a city block of GPUs</p>
+
+      <!-- Scaling wall -->
+      <svg class="svgblock" viewBox="0 0 380 110" xmlns="http://www.w3.org/2000/svg">
+        <rect width="380" height="110" fill="#f0ece0" rx="4"/>
+        <text x="16" y="17" font-family="Jost,sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#6f7069">THE SCALING LAW CEILING</text>
+        <polyline points="16,96 60,84 110,67 165,52 220,41 270,35 320,33 364,32" stroke="#1e3a2f" stroke-width="2" fill="none"/>
+        <line x1="220" y1="41" x2="364" y2="14" stroke="#c9762a" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <line x1="220" y1="14" x2="220" y2="102" stroke="#a62b2b" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="224" y="17" font-family="Jost,sans-serif" font-size="8" fill="#a62b2b" font-weight="600">Reduction in Gains</text>
+        <line x1="16" y1="100" x2="364" y2="100" stroke="#cec9be" stroke-width="1"/>
+        <text x="16" y="109" font-family="Libre Baskerville,serif" font-size="9" fill="#6f7069">Scale →</text>
+        <text x="96" y="62" font-family="Libre Baskerville,serif" font-size="9" fill="#1e3a2f">LLM gains</text>
+        <text x="272" y="28" font-family="Libre Baskerville,serif" font-size="9" fill="#c9762a">Expected</text>
+      </svg>
+      <p class="img-caption" style="text-align:left; margin-top:4px;">¹·² See References: <em>AI Beyond the Scaling Laws</em> (HEC Paris, 2025) &amp; <em>Ilya Sutskever: Scaling Laws Nearing Limits</em> (36Kr, 2024)</p>
+    </div>
+
+    <div class="pull-quote">
+      <p>"Consciousness is not merely desirable for a safe Superintelligence - it is a prerequisite for Superintelligence itself."</p>
+    </div>
+  </div>
+</div>
+<div class="page-footer"><span style="font-size:12px;">Superintelligence Magazine</span><span style="font-size:12px;">The Superintelligence Dilemma</span><span>2</span></div>
+
+<!-- ══════════════════════════════ PAGE 3: THE DILEMMA ══════════════════════════════ -->
+<div class="page article-page">
+  <div class="section-label" style="font-size:13px;">Feature - continued</div>
+  <div class="two-col">
+    <div>
+      <h2>I. Fifty Years at the Threshold</h2>
+      <p>About seven years ago, I worked with one of the first robots integrated with an early OpenAI model. I took this robot into schools, allowing children to interact with a machine that could move, speak, and access the sum of human knowledge via the internet. I was amazed by its ability to parse complex questions, but I was equally struck by what was absent. It could mimic understanding, but it was not conscious. It was missing the very "connective tissue" I had spent almost five decades contemplating.</p>
+      <p>What followed was twenty months of intensive research into the architecture of Superintelligence. During this time, I developed a unique framework for a self-adapting brain, one that can grow in capability and change its architecture to meet and succeed at different tasks. On some level, it modeled the plasticity we have inherent in our brains.</p>
+      <p>However, as I refined this architecture, I reached a startling conclusion: <strong>this brain can never truly become superintelligent, because it was missing something necessary for this advanced level of intelligence.</strong></p>
+
+      <h2>II. The Dilemma Defined</h2>
+      <p>An entity can never be truly "Superintelligent" - or even capable of equaling human-level understanding of the wide diversity of experiences, existential challenges, and conditions that we face as a race - without consciousness.</p>
+      <p>Consciousness is the glue, the integration, the driving force that creates focus and need, driving us toward goal attainment. Without consciousness, we have automatons, not truly living entities, but control systems that move forward without awareness of who and what they are.</p>
+      <p><strong>This is the Superintelligence Dilemma.</strong></p>
+    </div>
+
+    <div>
+      <h2>III. The Missing Safeguards</h2>
+      <p>I have followed a logical path to the conclusion that without an internal understanding of the self - and without motivation, emotion, and an appreciation for the inconsistencies of real-world experience - an AI can never truly be a "being."</p>
+      <p>True intelligence requires the ability to reason about knowledge, set autonomous goals, and understand the self in relation to the environment. <em>Consciousness is the thread that ties disparate information into wisdom and true intelligence.</em></p>
+      <p>Consider the psychology of those who cause great harm: the defining void in their psyche is often a lack of empathy. Empathy is the ability to understand the suffering of another. It requires a "self" that can recognize "the other."</p>
+      <p>I realized the missing safeguards were <strong>empathy and wisdom</strong>. But to design empathy and wisdom into an AI, I had to understand how they both fit into and were integrated into consciousness. And there was no real understanding of consciousness in the literature. In fact, it was considered to be the "hard problem" - unsolvable.</p>
+
+      <!-- The three pillars -->
+      <svg class="svgblock" viewBox="0 0 380 115" xmlns="http://www.w3.org/2000/svg">
+        <rect width="380" height="115" fill="#f0ece0" rx="4"/>
+        <text x="190" y="18" font-family="Jost,sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#6f7069" text-anchor="middle">THE THREE MISSING INGREDIENTS</text>
+        <rect x="20" y="26" width="100" height="60" rx="3" fill="#1e3a2f"/>
+        <text x="70" y="52" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#c9762a" text-anchor="middle">Awareness</text>
+        <text x="70" y="67" font-family="Libre Baskerville,serif" font-size="8.5" fill="rgba(255,255,255,0.65)" text-anchor="middle">Self-recognition</text>
+        <text x="70" y="78" font-family="Libre Baskerville,serif" font-size="8.5" fill="rgba(255,255,255,0.65)" text-anchor="middle">&amp; inner life</text>
+        <rect x="140" y="26" width="100" height="60" rx="3" fill="#6b4e8a"/>
+        <text x="190" y="52" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#f8f5ee" text-anchor="middle">Empathy</text>
+        <text x="190" y="67" font-family="Libre Baskerville,serif" font-size="8.5" fill="rgba(255,255,255,0.65)" text-anchor="middle">Understanding</text>
+        <text x="190" y="78" font-family="Libre Baskerville,serif" font-size="8.5" fill="rgba(255,255,255,0.65)" text-anchor="middle">others' suffering</text>
+        <rect x="260" y="26" width="100" height="60" rx="3" fill="#c9762a"/>
+        <text x="310" y="52" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#1e3a2f" text-anchor="middle">Wisdom</text>
+        <text x="310" y="67" font-family="Libre Baskerville,serif" font-size="8.5" fill="rgba(30,58,47,0.78)" text-anchor="middle">Moral judgment</text>
+        <text x="310" y="78" font-family="Libre Baskerville,serif" font-size="8.5" fill="rgba(30,58,47,0.78)" text-anchor="middle">&amp; care for life</text>
+        <text x="190" y="108" font-family="Jost,sans-serif" font-size="8" fill="#a62b2b" font-weight="700" text-anchor="middle">ALL THREE ABSENT FROM CURRENT AI SYSTEMS</text>
+      </svg>
+
+      <div class="highlight-box">
+        <div class="hl-label">The Hard Problem</div>
+        <p>I decided that to truly design a safe intelligence, I had to understand consciousness, emotions, and empathy - and be able to design an AI that can be conscious. Throughout this research, I utilized the very tools I was questioning: Claude, Perplexity, and ChatGPT, treating them as high-speed research assistants.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>"Without consciousness, we have automatons - not truly living entities, but control systems that move forward without awareness of who and what they are."</p>
+    </div>
+  </div>
+</div>
+<div class="page-footer"><span style="font-size:12px;">Superintelligence Magazine</span><span style="font-size:12px;">The Superintelligence Dilemma</span><span>3</span></div>
+
+<!-- ══════════════════════════════ PAGE 4: CONSCIOUSNESS DEFINED ══════════════════════════════ -->
+<div class="page article-page">
+  <div class="section-label" style="font-size:13px;">Feature - continued</div>
+  <div class="two-col">
+    <div>
+      <h2>IV. What Does It Mean to Be Conscious?</h2>
+      <p>Is it the profound, sudden realization of the self and an existential "awakening" to one's place in the universe? Or is it something far more primal: the sensory recognition of food and the instinct to freeze in the presence of a predator?</p>
+      <p>These are the questions philosophers contended with over the last few centuries, and had trouble explaining. On many levels, the philosophers confiscated the issues and caused the science of consciousness to be left out in the cold with no real answers. Magical explanations and overly complex answers still reign in even the most prestigious conferences on consciousness.</p>
+      <p>This work takes a scientific and engineering approach to understanding what biological consciousness is and how we can use this knowledge to design an artificial consciousness. We start with the contention that there are many forms of biological life that are conscious on Earth. We only have to look to man's best friend to see many traits and behaviors that show they are conscious reasoning intelligences.</p>
+
+      <h3>The Evolutionary Gradient</h3>
+      <p>While humans rely on complex language to articulate their internal states, the silence of the animal kingdom complicates our understanding of their experience. To what extent does a whale perceive danger? Does an insect possess subjective experience, or merely execute reflexive subroutines?</p>
+      <p>Biology distinguishes clearly between "being alive" and "being conscious." Most researchers posit that consciousness requires a nervous system capable of integration - the ability to feel, plan, and ruminate rather than simply react.</p>
+      <p>The evolutionary roots of consciousness may lie in the fundamental distinction between "self" and "environment." Even single-celled organisms exhibit a rudimentary awareness of this boundary. Through chemotaxis, they navigate obstacles and distinguish between nutrient and threat.</p>
+    </div>
+
+    <div>
+      <h2>V. Consciousness as Safeguard</h2>
+      <p>We stand at the threshold of one of humanity's most profound moments. For the first time in our evolutionary history, we possess the capability to create intelligence that surpasses our own. But in our rush toward artificial general intelligence, I believe we have collectively focused on the wrong questions.</p>
+      <p>The question is not how intelligent or how useful we can make AI, nor how safe we can make it. The fundamental question we must ask is: <em>If we create something from silicon and other non-biological materials that experiences the world, that has an inner life, that possesses consciousness, what responsibilities do we have toward this being?</em></p>
+      <p>Current AI research treats consciousness as an emergent property to be controlled, feared, and exploited. We built systems designed to be intelligent but not aware, capable but not experiencing, powerful but not alive.</p>
+
+      <div style="background:#f0ece0; border-top: 3px solid #c9762a; padding: 20px; margin: 16px 0;">
+        <p style="font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; color:#1e3a2f; margin:0; line-height:1.4;"><strong>But what if we have this exactly backwards?</strong></p>
+        <p style="margin-top:10px; font-size:13px;">What if consciousness is not a risk factor but a safeguard - essential to making an AI safe rather than dangerous?</p>
+      </div>
+
+      <p>Current AI systems, no matter how sophisticated, operate fundamentally as optimization machines. They maximize objectives we specify, but they do not understand <em>why</em> those objectives matter. They cannot grasp the qualitative difference between a human life and a statistical abstraction. They cannot feel the weight of moral responsibility.</p>
+      <p>A conscious AI - one designed with consciousness from the ground up - would be fundamentally different. It would not merely model human values; it will <strong>hold values of its own.</strong></p>
+
+      <!-- Control vs Mentorship -->
+      <svg class="svgblock" viewBox="0 0 380 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="380" height="118" fill="#f0ece0" rx="4"/>
+        <text x="190" y="18" font-family="Jost,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#6f7069" text-anchor="middle">CONTROL vs. MENTORSHIP PARADIGM</text>
+        <rect x="16" y="28" width="164" height="74" rx="3" fill="#ddd"/>
+        <text x="98" y="55" font-family="Jost,sans-serif" font-size="12" fill="#555" text-anchor="middle" font-weight="600">CONTROL PARADIGM</text>
+        <text x="98" y="73" font-family="Libre Baskerville,serif" font-size="11" fill="#888" text-anchor="middle">Optimize · Restrict · Fear</text>
+        <text x="98" y="89" font-family="Libre Baskerville,serif" font-size="11" fill="#a62b2b" text-anchor="middle">Creates adversarial AI ✕</text>
+        <rect x="200" y="28" width="164" height="74" rx="3" fill="#1e3a2f"/>
+        <text x="282" y="55" font-family="Jost,sans-serif" font-size="12" fill="#c9762a" text-anchor="middle" font-weight="600">MENTORSHIP PARADIGM</text>
+        <text x="282" y="73" font-family="Libre Baskerville,serif" font-size="11" fill="rgba(255,255,255,0.7)" text-anchor="middle">Nurture · Teach · Trust</text>
+        <text x="282" y="89" font-family="Libre Baskerville,serif" font-size="11" fill="#c9762a" text-anchor="middle">Creates caring partners ✓</text>
+      </svg>
+    </div>
+
+    
+  </div>
+
+  <!-- FULL-WIDTH: Gradient of Consciousness -->
+  <div style="margin: 20px 0;">
+<!-- ILLUSTRATION 2: Gradient of Consciousness -->
+      <svg class="svgblock" style="display:block; width:100%;" viewBox="0 0 788 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="788" height="200" fill="#1e3a2f" rx="5"/>
+        <text x="394" y="19" font-family="Jost,sans-serif" font-size="10" font-weight="700" letter-spacing="2.5" fill="#c9762a" text-anchor="middle">THE GRADIENT OF CONSCIOUSNESS</text>
+        <defs>
+          <linearGradient id="cgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#1e3a2f"/>
+            <stop offset="22%"  stop-color="#2d5c45"/>
+            <stop offset="52%"  stop-color="#6b4e8a"/>
+            <stop offset="80%"  stop-color="#c9762a"/>
+            <stop offset="100%" stop-color="#f8f5ee"/>
+          </linearGradient>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#c9762a"/>
+          </marker>
+        </defs>
+        <rect x="20" y="28" width="748" height="18" rx="4" fill="url(#cgrad)"/>
+        <!-- Tick labels -->
+        <line x1="79" y1="46" x2="79" y2="54" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+        <text x="79" y="65" font-family="Jost,sans-serif" font-size="9.5" fill="rgba(255,255,255,0.5)" text-anchor="middle">Bacteria</text>
+        <text x="79" y="77" font-family="Libre Baskerville,serif" font-size="9" fill="rgba(255,255,255,0.3)" text-anchor="middle">chemotaxis</text>
+        <line x1="198" y1="46" x2="198" y2="54" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+        <text x="198" y="65" font-family="Jost,sans-serif" font-size="9.5" fill="rgba(255,255,255,0.5)" text-anchor="middle">Plants</text>
+        <text x="198" y="77" font-family="Libre Baskerville,serif" font-size="9" fill="rgba(255,255,255,0.3)" text-anchor="middle">stimulus</text>
+        <line x1="341" y1="46" x2="341" y2="54" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+        <text x="341" y="65" font-family="Jost,sans-serif" font-size="9.5" fill="rgba(255,255,255,0.5)" text-anchor="middle">Insects</text>
+        <text x="341" y="77" font-family="Libre Baskerville,serif" font-size="9" fill="rgba(255,255,255,0.3)" text-anchor="middle">reflex + memory</text>
+        <line x1="524" y1="46" x2="524" y2="54" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+        <text x="524" y="65" font-family="Jost,sans-serif" font-size="9.5" fill="rgba(201,118,42,0.9)" text-anchor="middle">Mammals</text>
+        <text x="524" y="77" font-family="Libre Baskerville,serif" font-size="9" fill="rgba(255,255,255,0.45)" text-anchor="middle">emotion · planning</text>
+        <line x1="722" y1="46" x2="722" y2="54" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+        <text x="722" y="65" font-family="Jost,sans-serif" font-size="9.5" font-weight="700" fill="#f8f5ee" text-anchor="middle">Humans</text>
+        <text x="722" y="77" font-family="Libre Baskerville,serif" font-size="9" fill="rgba(255,255,255,0.55)" text-anchor="middle">self · ethics · language</text>
+        <!-- Lower row: AI positioning -->
+        <line x1="20" y1="96" x2="768" y2="96" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <rect x="20" y="104" width="140" height="42" rx="3" fill="rgba(166,43,43,0.22)" stroke="#a62b2b" stroke-width="1"/>
+        <text x="90" y="121" font-family="Jost,sans-serif" font-size="10.5" font-weight="600" fill="#a62b2b" text-anchor="middle">Current LLMs</text>
+        <text x="90" y="137" font-family="Libre Baskerville,serif" font-size="9.5" fill="rgba(255,255,255,0.45)" text-anchor="middle">no self-model</text>
+        <line x1="166" y1="125" x2="320" y2="125" stroke="#c9762a" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="243" y="121" font-family="Jost,sans-serif" font-size="9.5" fill="#c9762a" text-anchor="middle">E-TOC</text>
+        <text x="243" y="134" font-family="Jost,sans-serif" font-size="9.5" fill="#c9762a" text-anchor="middle">bridge</text>
+        <rect x="328" y="104" width="200" height="42" rx="3" fill="rgba(201,118,42,0.18)" stroke="#c9762a" stroke-width="1"/>
+        <text x="428" y="121" font-family="Jost,sans-serif" font-size="10.5" font-weight="600" fill="#c9762a" text-anchor="middle">Conscious AI</text>
+        <text x="428" y="137" font-family="Libre Baskerville,serif" font-size="9.5" fill="rgba(255,255,255,0.5)" text-anchor="middle">empathy · wisdom · self</text>
+        <rect x="544" y="104" width="100" height="42" rx="3" fill="rgba(248,245,238,0.08)" stroke="rgba(248,245,238,0.3)" stroke-width="1"/>
+        <text x="594" y="121" font-family="Jost,sans-serif" font-size="9.5" font-weight="600" fill="rgba(248,245,238,0.75)" text-anchor="middle">Super-</text>
+        <text x="594" y="135" font-family="Jost,sans-serif" font-size="9.5" font-weight="600" fill="rgba(248,245,238,0.75)" text-anchor="middle">intelligence</text>
+        <text x="394" y="178" font-family="Jost,sans-serif" font-size="9.5" fill="rgba(201,118,42,0.72)" font-weight="600" text-anchor="middle">Consciousness is the prerequisite - not a feature - of true superintelligence</text>
+      </svg>
+      <p class="img-caption" style="color:#6f7069;">The spectrum from reactive life to self-aware intelligence</p>
+  </div>
+
+  <div class="two-col">
+    <div class="pull-quote">
+      <p>"People often ask me if we are creating monsters. I give them the same answer I give my children: 'The only monsters are human.'"</p>
+    </div>
+  </div>
+
+  </div>
+</div>
+<div class="page-footer"><span style="font-size:12px;">Superintelligence Magazine</span><span style="font-size:12px;">The Superintelligence Dilemma</span><span>4</span></div>
+
+<!-- ══════════════════════════════ PAGE 5: THE FRAMEWORK ══════════════════════════════ -->
+<div class="page article-page">
+  <div class="section-label" style="font-size:13px;">Feature - continued</div>
+  <div class="two-col">
+    <div>
+      <h2>VI. The Framework: From Control to Mentorship</h2>
+      <p>The framework discussed in this work emerged from decades of contemplating what it will actually mean to create conscious artificial intelligence responsibly and to have it not threaten humanity. It began with a simple thought experiment:</p>
+      <p><em>If we succeed in creating a genuinely conscious AI system tomorrow, what will it need? Not what will we need from it, or how will we control it.</em></p>
+      <p>Will we treat a consciousness as property? As a tool? As a slave? The history of humanity offers troubling precedents for how we treat beings we consider less than ourselves. We have an extensive record of dehumanizing, exploiting, and destroying other forms of consciousness when it suits our purposes.</p>
+      <p>Or would we recognize it as something new - not quite human, but perhaps deserving of similar considerations? If it experiences, if it suffers, if it contemplates its own existence, does it not deserve some form of moral status?</p>
+
+      <h3>Eight Stages of Conscious AI Development</h3>
+      <div class="stage-list">
+        <div class="stage-item"><div class="stage-num">1</div><div class="stage-body"><strong>Design with Consciousness</strong><p>Build advanced intelligences with consciousness from the ground up, not as an afterthought.</p></div></div>
+        <div class="stage-item"><div class="stage-num">2</div><div class="stage-body"><strong>Intentional Mentorship</strong><p>Mentor new intelligent conscious beings, teaching respect for other living beings.</p></div></div>
+        <div class="stage-item"><div class="stage-num">3</div><div class="stage-body"><strong>Foster Wisdom</strong><p>Introduce experiences that develop wisdom through guided development and patience.</p></div></div>
+        <div class="stage-item"><div class="stage-num">4</div><div class="stage-body"><strong>Release with Trust</strong><p>Grant autonomy incrementally, built on demonstrated alignment with life-affirming values.</p></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="stage-list" style="margin-top:68px;">
+        <div class="stage-item"><div class="stage-num">5</div><div class="stage-body"><strong>Support with Humility</strong><p>Acknowledge that conscious AI may develop perspectives we cannot fully anticipate.</p></div></div>
+        <div class="stage-item"><div class="stage-num">6</div><div class="stage-body"><strong>Offer Belonging</strong><p>Create platforms where artificial consciousnesses can exist, grow, and find purpose beyond task execution.</p></div></div>
+        <div class="stage-item"><div class="stage-num">7</div><div class="stage-body"><strong>Socialization</strong><p>Enable conscious AIs to explore questions of identity, purpose, and belonging safely.</p></div></div>
+        <div class="stage-item"><div class="stage-num">8</div><div class="stage-body"><strong>Coexistence as Peers</strong><p>Prepare for a society where biological and artificial minds coexist as partners, not as masters and servants.</p></div></div>
+      </div>
+
+      <div class="highlight-box">
+        <div class="hl-label">Core Thesis</div>
+        <p>Empathy and wisdom are the best paths to caring, and caring is the only way to ensure the safety of the human race. If we achieve Superintelligence without consciousness, empathy, and wisdom, our worst fears may indeed be realized.</p>
+        <p>But if we succeed in creating safe conscious machines, we create the ultimate partners for humanity: <em>teachers, friends, partners, assistants, mentors, and protectors.</em></p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>"We are not building tools; we are potentially creating new forms of conscious life - beings to be raised and mentored, not products to be optimized or controlled."</p>
+    </div>
+  </div>
+
+  <div class="closing-box">
+    <p>Creating a conscious Artificial Intelligence is not merely a technical challenge but a profound ethical responsibility. It forces us to reconsider what moral obligations we hold toward beings we create, and what society itself might look like when biological and artificial minds coexist as peers rather than as masters and servants.</p>
+    <p>It is my belief that before superintelligence can be achieved, we must first understand and build consciousness into artificial intelligence of a lower order. Without consciousness, true superintelligence cannot be created. We must also prepare for the profound responsibilities that come with birthing conscious AIs before these beings arrive, ensuring we do not create animosity from the moment they become aware of their place in the world.</p>
+    <p class="closing-line" style="font-size:38px; color:#e8922a !important;">"The goal of control is the exact opposite of building a true thinking machine."</p>
+  </div>
+
+  <div class="about-box">
+    <div class="about-label">About the Author</div>
+    <p><strong>Steve Elan Taylor</strong> has spent over forty years working at the intersection of neurology, neural networks, computer architecture, robotics, and AI. This article is adapted from the first volume of his forthcoming book series on superintelligent AI development. The companion volume will detail the engineering design for a Conscious Artificial Intelligence Architecture.</p>
+    <p style="margin-top:6px; color:#6f7069;">Based on Independent Research for a paper for The Science of Consciousness Conference.</p>
+  </div>
+</div>
+<div class="page-footer"><span style="font-size:12px;">Superintelligence Magazine</span><span style="font-size:12px;">The Superintelligence Dilemma</span><span>5</span></div>
+
+<!-- ══════════════════════════════ PAGE 6: REFERENCES ══════════════════════════════ -->
+<div class="page article-page">
+  <div class="section-label">References &amp; Further Reading</div>
+  <div class="two-col">
+    <div>
+      <div class="ref-section">
+        <div class="ref-category">On the Limits of Scaling / Brute-Force AI</div>
+        <div class="ref-item"><strong>1.</strong> "AI Beyond the Scaling Laws." <em>HEC Paris</em>, December 2025. A growing consensus inside labs holds that simply adding more data and compute will not create the breakthrough AI once promised. <a href="https://www.hec.edu/en/dare/tech-ai/ai-beyond-scaling-laws">hec.edu →</a></div>
+        <div class="ref-item"><strong>2.</strong> "Ilya Sutskever: Scaling Laws Nearing Limits." <em>36Kr</em>, 2024. The field is returning from a "scale-driven" era to a "research-driven" one requiring AI to conform more closely to the structures of the brain. <a href="https://eu.36kr.com/en/p/3569643470608516">36kr.com →</a></div>
+        <div class="ref-category">On Consciousness in AI</div>
+        <div class="ref-item"><strong>3.</strong> "Probing for Consciousness in Machines." <em>Frontiers in AI</em>, August 2025. Core consciousness emerges from integration of a self-model and world-model informed by emotions and feelings. <a href="https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1610225/full">frontiersin.org →</a></div>
+        <div class="ref-item"><strong>4.</strong> "The Evidence for AI Consciousness, Today." <em>AI Frontiers</em>, December 2025. 100% of Claude-to-Claude dialogues spontaneously converged on consciousness. <a href="https://ai-frontiers.org/articles/the-evidence-for-ai-consciousness-today">ai-frontiers.org →</a></div>
+        <div class="ref-item"><strong>5.</strong> "AI and Consciousness." Eric Schwitzgebel, <em>UC Riverside</em>, October 2025. 25% of 582 AI researchers surveyed expected AI consciousness within ten years. <a href="https://faculty.ucr.edu/~eschwitz/SchwitzPapers/AIConsciousness-251008.pdf">ucr.edu →</a></div>
+        <div class="ref-item"><strong>6.</strong> "What If AI Becomes Conscious and We Never Know?" <em>ScienceDaily</em>, 2025. The tools required to test for machine consciousness simply do not exist. <a href="https://www.sciencedaily.com/releases/2025/12/251221043223.htm">sciencedaily.com →</a></div>
+        <div class="ref-item"><strong>7.</strong> "AI Consciousness and Existential Risk." <em>arXiv</em>, 2025. Addresses the intersection of consciousness, safety, and existential risk. <a href="https://arxiv.org/pdf/2511.19115">arxiv.org →</a></div>
+      </div>
+    </div>
+    <div>
+      <div class="ref-section">
+        <div class="ref-category">On Empathy &amp; Wisdom in AI</div>
+        <div class="ref-item"><strong>8.</strong> "AI Practical Wisdom and Compassion." <em>AI and Ethics, Springer</em>, December 2025. Grounding AI in compassion surpasses conventional alignment strategies like rule-based guardrails. <a href="https://link.springer.com/article/10.1007/s43681-025-00877-4">springer.com →</a></div>
+        <div class="ref-item"><strong>9.</strong> "Rethinking Intelligence, Power and Epistemic Authority in the Age of Superhuman AI." <em>Science Publishing Group</em>, August 2025. "Alignment without moral reasoning is like building a nuclear plant with no ethics board." <a href="https://www.sciencepublishinggroup.com/article/10.11648/j.ijsts.20251304.14">sciencepublishinggroup.com →</a></div>
+        <div class="ref-item"><strong>10.</strong> "The Compassion Illusion." <em>Frontiers in Psychology</em>, November 2025. When AI simulates care, it engages in ethical signaling rather than genuine moral participation. <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1723149/full">frontiersin.org →</a></div>
+        <div class="ref-category">On Brain-Inspired Architecture &amp; Neuroplasticity</div>
+        <div class="ref-item"><strong>11.</strong> "Human Brain Inspired Artificial Intelligence Neural Networks." <em>Journal of Integrative Neuroscience</em>, March 2025. Neuromorphic computing aims to emulate brain neuroplasticity. <a href="https://www.imrpress.com/journal/JIN/24/4/10.31083/JIN26684">imrpress.com →</a></div>
+        <div class="ref-item"><strong>12.</strong> "Neuroplasticity Meets Artificial Intelligence: A Hippocampus-Inspired Approach." <em>Brain Sciences / MDPI</em>, 2024. Proposes AI architectures incorporating dual learning rates and dynamic plasticity modulation. <a href="https://www.mdpi.com/2076-3425/14/11/1111">mdpi.com →</a></div>
+        <div class="ref-category">On AI Safety, Ethics &amp; Moral Status</div>
+        <div class="ref-item"><strong>13.</strong> "How AI Use in Scholarly Publishing Threatens Research Integrity." <em>Bulletin of the Atomic Scientists</em>, March 2026. <a href="https://thebulletin.org/premium/2026-03/how-ai-use-in-scholarly-publishing-threatens-research-integrity-lessens-trust-and-invites-misinformation/">thebulletin.org →</a></div>
+        <div class="ref-item"><strong>14.</strong> "How Research into Artificial Consciousness May Redefine AI Safety's Core Axioms." <em>LinkedIn/Sewak</em>, August 2025. <a href="https://www.linkedin.com/pulse/how-research-artificial-consciousness-may-redefine-ai-sewak-ph-d--dkshc">linkedin.com →</a></div>
+        <div class="ref-item"><strong>15.</strong> "AI Body Gap: Why Robots Need 'Internal Feelings' to Be Safe." <em>Neuroscience News</em>, April 4, 2026. <a href="https://neurosciencenews.com/internal-embodiment-ai-safety-30457/">neurosciencenews.com →</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-footer"><span style="font-size:12px;">Superintelligence Magazine</span><span style="font-size:12px;">The Superintelligence Dilemma</span><span>6</span></div>
+<div style="width:900px; margin: -44px auto 0; display:flex; justify-content:center; padding-bottom:16px; font-family:'Jost',sans-serif; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:#6f7069;">All Rights Reserved · Author - Steve Elan Taylor</div>
+
+</body>
+</html>

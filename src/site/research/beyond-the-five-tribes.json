@@ -1,0 +1,38 @@
+{
+  "words": 1591,
+  "minutes": 7,
+  "sections": [
+    {
+      "id": "the-domingos-framework-and-its-limits",
+      "title": "I. The Domingos Framework and Its Limits"
+    },
+    {
+      "id": "the-five-tribes-a-summary",
+      "title": "II. The Five Tribes - A Summary"
+    },
+    {
+      "id": "where-large-language-models-fit",
+      "title": "III. Where Large Language Models Fit"
+    },
+    {
+      "id": "the-lecun-thesis-a-dead-end",
+      "title": "The LeCun Thesis: A Dead End"
+    },
+    {
+      "id": "the-sixth-tribe-grounded-experiential-intelligence",
+      "title": "IV. The Sixth Tribe: Grounded Experiential Intelligence"
+    },
+    {
+      "id": "architectural-comparison",
+      "title": "V. Architectural Comparison"
+    },
+    {
+      "id": "implications-for-the-master-algorithm",
+      "title": "VI. Implications for the Master Algorithm"
+    },
+    {
+      "id": "conclusion",
+      "title": "VII. Conclusion"
+    }
+  ]
+}

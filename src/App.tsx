@@ -5,6 +5,7 @@ import EnterpriseHome from './EnterpriseHome'
 import NarrativeHome from './NarrativeHome'
 import PathHome from './PathHome'
 import VersionOptions, { firstOption, versions, type Version } from './VersionOptions'
+import { rememberVersion } from './site/site'
 
 const chapters = [
   ['Lightning never strikes the same ', 'place twice.'],
@@ -479,6 +480,7 @@ export default function App() {
   }
   const changeVersion = (next: Version) => {
     if (next === version) return
+    rememberVersion(next, firstOption())
     setVersion(next)
     setScroll(0)
     setShowHeroControls(true)

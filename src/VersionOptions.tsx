@@ -27,6 +27,8 @@ const firstTop: Version[] = ['narrative-rings', 'enterprise-orbit', 'path-home',
 const firstOther: Version[] = ['narrative-daylight', 'narrative-rings-dark', 'enterprise-daylight', 'enterprise-shader', 'narrative-paper', 'enterprise-violet', 'enterprise-light', 'home', 'narrative-graphite']
 // Options added later, and not yet placed in either list, follow at the end.
 const firstOrder: Order = { top: firstTop, other: [...firstOther, ...versions.map(({ id }) => id).filter(id => !firstTop.includes(id) && !firstOther.includes(id))] }
+/** The first option before anyone rearranges the menu. The published pages are prepared in this design. */
+export const defaultOption = firstTop[0]
 const orderKey = 'deriv8-option-order'
 
 /** The saved order. Unknown ids are dropped, and options added since it was saved join Other Explorations. */

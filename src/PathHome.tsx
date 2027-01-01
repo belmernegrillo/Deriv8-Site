@@ -364,6 +364,7 @@ export default function PathHome({ versionControl, hybrid = false, reducedMotion
         <nav aria-label="Sections" className="hidden items-center lg:flex">
           {sections.map(({ id, label }, i) => <a key={id} href={`#${id}`} aria-current={section === i ? 'location' : undefined}
             className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm hover:text-(color:--e-text) ${section === i ? 'bg-(--e-hover) text-(color:--e-text)' : 'text-(color:--e-muted)'}`}>{label}</a>)}
+          <a href={pageLink('/research')} className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-(color:--e-muted) hover:text-(color:--e-text)">Research</a>
         </nav>
         <div className="flex shrink-0 items-center gap-1.5">
           {versionControl}

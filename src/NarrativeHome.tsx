@@ -240,9 +240,12 @@ export default function NarrativeHome({ versionControl, tone, rings = false, dar
   const active = useChapter(root)
   useEffect(() => mountEnterpriseReveal(root.current), [])
   useEffect(() => rings && !reducedMotion ? mountTrace(root.current) : undefined, [rings, reducedMotion])
-  const link = (i: number) => `inline-flex min-h-11 items-center px-1 text-sm hover:text-(color:--e-text) lg:px-3 ${active === i ? 'text-(color:--e-text) shadow-[inset_0_-2px_0_var(--e-text)]' : 'text-(color:--e-muted)'}`
-  const sections = chapters.slice(0, 4).map(({ id, label }, i) =>
-    <a key={id} href={`#${id}`} aria-current={active === i ? 'location' : undefined} className={link(i)}>{label}</a>)
+  // Five links share one row on a phone, so they run a size smaller there.
+  const link = (i: number) => `inline-flex min-h-11 shrink-0 items-center text-[.8125rem] hover:text-(color:--e-text) sm:px-1 sm:text-sm lg:px-3 ${active === i ? 'text-(color:--e-text) shadow-[inset_0_-2px_0_var(--e-text)]' : 'text-(color:--e-muted)'}`
+  // The first four chapters, then the Research page, which is a page of its own.
+  const sections = [...chapters.slice(0, 4).map(({ id, label }, i) =>
+    <a key={id} href={`#${id}`} aria-current={active === i ? 'location' : undefined} className={link(i)}>{label}</a>),
+    <a key="research" href={pageLink('/research')} className={link(chapters.length)}>Research</a>]
   const actions = <>
     <a href="#demo" className={primary}>Request a demo <Arrow diagonal /></a>
     <a href="#benchmarks" className={quiet}>See the benchmarks <Arrow /></a>
@@ -258,7 +261,7 @@ export default function NarrativeHome({ versionControl, tone, rings = false, dar
           <a href="#demo" className={`${primary} max-sm:hidden`}>Request a demo</a>
         </div>
       </div>
-      <nav aria-label="Sections" className={`${shell} flex items-center justify-between gap-x-3 border-t border-(--e-line) lg:hidden`}>{sections}</nav>
+      <nav aria-label="Sections" className={`${shell} flex items-center justify-between gap-x-2 overflow-x-auto border-t border-(--e-line) [scrollbar-width:none] sm:gap-x-3 lg:hidden`}>{sections}</nav>
       <span aria-hidden="true" className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-(--e-accent)" style={{ transform: 'scaleX(var(--progress))' }} />
     </header>
 

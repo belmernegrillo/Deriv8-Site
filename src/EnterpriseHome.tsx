@@ -247,15 +247,15 @@ export default function EnterpriseHome({ versionControl, violet = false, light =
       <div className={`${layout} flex min-h-[72px] items-center justify-between gap-3`}>
         <a href="#enterprise-top" className="inline-flex min-h-11 shrink-0 items-center" aria-label="Deriv8, back to top"><Deriv8Logo className="h-5" darkInk={light} /></a>
         <nav aria-label="Enterprise homepage" className="hidden items-center gap-6 lg:flex xl:gap-8">
-          {navigation.map(([label, href]) => <a key={href} href={href} className="inline-flex min-h-11 items-center text-sm font-medium text-(color:--e-soft) hover:text-(color:--e-accent) hover:underline hover:underline-offset-4">{label}</a>)}
+          {[...navigation, ['Research', pageLink('/research')]].map(([label, href]) => <a key={label} href={href} className="inline-flex min-h-11 items-center text-sm font-medium text-(color:--e-soft) hover:text-(color:--e-accent) hover:underline hover:underline-offset-4">{label}</a>)}
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {versionControl}
           <a href="#demo" className={`${action} hidden sm:inline-flex`}>Request a demo <Arrow diagonal /></a>
         </div>
       </div>
-      <nav aria-label="Enterprise homepage" className={`${layout} flex flex-wrap items-center justify-between gap-x-3 border-t border-(--e-line) lg:hidden`}>
-        {navigation.map(([label, href]) => <a key={href} href={href} className="inline-flex min-h-11 items-center text-sm text-(color:--e-soft) hover:text-(color:--e-accent) hover:underline">{label}</a>)}
+      <nav aria-label="Enterprise homepage" className={`${layout} flex items-center justify-between gap-x-2 overflow-x-auto border-t border-(--e-line) [scrollbar-width:none] sm:gap-x-3 lg:hidden`}>
+        {[...navigation, ['Research', pageLink('/research')]].map(([label, href]) => <a key={label} href={href} className="inline-flex min-h-11 shrink-0 items-center text-[.8125rem] text-(color:--e-soft) hover:text-(color:--e-accent) hover:underline sm:text-sm">{label}</a>)}
       </nav>
     </header>
 

@@ -12,7 +12,8 @@ import {
   differentiators, heroDescription, people, process, promises, results, solutions,
 } from './EnterpriseHome'
 import Faq from './site/Faq'
-import { pageLink, site } from './site/site'
+import Email from './site/Email'
+import { pageLink } from './site/site'
 
 // Options 10 and later: the wider team. Options 3-9 keep the shared three-person list.
 export const daylightPeople = [
@@ -372,7 +373,7 @@ export default function NarrativeHome({ versionControl, tone, rings = false, dar
             <Heading>Bring a workflow. See Play-E run it.</Heading>
             <p className={`${lead} mt-5 max-w-[46ch]`}>Tell us which process you’d like to make faster, more repeatable, or easier to audit. We’ll discuss what a pilot could measure.</p>
             <a href={pageLink('/contact', { subject: 'demo' })} data-demo="" className={`${primary} mt-8`}>Request a demo <Arrow diagonal /></a>
-            <p className="mt-3 text-sm text-(color:--e-muted)">Or email <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-(color:--e-text)">{site.email}</a></p>
+            <p className="mt-3 text-sm text-(color:--e-muted)">Or email <Email className="underline underline-offset-4 hover:text-(color:--e-text)" /></p>
           </div>
           <ol data-trace="strong" className="divide-y divide-(--e-line) border-y border-(--e-lineStrong)">
             {process.map(([label, note], i) => <li key={label} data-scroll-reveal="" data-trace="" className="flex gap-5 py-5">

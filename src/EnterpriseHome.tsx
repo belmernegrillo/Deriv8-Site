@@ -6,7 +6,8 @@ import LiveCircleShader, { hasCircleWebGPU } from './LiveCircleShader'
 import { softCircleEffects } from './circle-effects'
 import OrbitAmbiance from './OrbitAmbiance'
 import Faq from './site/Faq'
-import { pageLink, site } from './site/site'
+import Email from './site/Email'
+import { pageLink } from './site/site'
 
 const navigation = [
   ['Technology', '#technology'], ['Solutions', '#solutions'], ['Benchmarks', '#benchmarks'], ['Company', '#company'],
@@ -389,7 +390,7 @@ export default function EnterpriseHome({ versionControl, violet = false, light =
           <div data-scroll-reveal="" className="self-start"><Eyebrow>Request a demo</Eyebrow><h2 className={shader ? posterTitle : title}>Bring a workflow. See Play-E run it.</h2>
             <p className={`${copy} mt-5 max-w-[45ch]`}>Tell us which process you’d like to make faster, more repeatable, or easier to audit. We’ll discuss what a pilot could measure.</p>
             <a href={pageLink('/contact', { subject: 'demo' })} data-demo="" className={`${action} mt-6`}>Request a demo <Arrow diagonal /></a>
-            <p className="mt-3 text-sm text-(color:--e-muted)">Or email <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-(color:--e-text)">{site.email}</a></p>
+            <p className="mt-3 text-sm text-(color:--e-muted)">Or email <Email className="underline underline-offset-4 hover:text-(color:--e-text)" /></p>
           </div>
           <ol className="divide-y divide-(--e-lineStrong) border-y border-(--e-lineStrong)">
             {process.map(([label, note], i) => <li key={label} data-scroll-reveal="" className="flex gap-4 py-4 sm:py-5">

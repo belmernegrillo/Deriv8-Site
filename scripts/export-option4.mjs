@@ -59,7 +59,7 @@ const css = fonts + '\n' + builtCss
   .replace(/@font-face\s*\{[^}]*static\.figma\.com[^}]*\}/g, '')
 assert(!/url\(\s*["']?(?!data:|#)[a-z/]/i.test(css), 'A stylesheet URL is not embedded')
 assert(!/<img\b[^>]*src="(?!data:)/.test(markup), 'An image is not embedded')
-assert(markup.includes('Deterministic AI.') && markup.includes('mailto:info@deriv8.ai') && !markup.includes('version-options'))
+assert(markup.includes('Deterministic AI.') && markup.includes('/contact') && !markup.includes('version-options'))
 assert(markup.includes('data-scroll-reveal=') && revealScript.includes('prefers-reduced-motion'))
 assert(!/<\/script/i.test(revealScript), 'The reveal script must be safe to embed inline')
 new Script(revealScript)

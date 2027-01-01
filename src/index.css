@@ -1249,6 +1249,9 @@
 .faq details[open] summary > span::after { transform: none; }
 .faq details > p { max-width: 64ch; padding: 0 2.5rem 1.625rem 0; line-height: 1.65; color: var(--e-muted); }
 
+/* The contact address, drawn from its two halves so that it is never written out in the page (see src/site/Email.tsx). */
+.email::before { content: attr(data-user) '\40' attr(data-domain); }
+
 /* ---- Contact and Research: the pages beyond each option's homepage ---- */
 .pages { --radius: var(--n-radius, 999px); font-family: var(--font-sans); }
 .pages.orbit { --radius: .5rem; }

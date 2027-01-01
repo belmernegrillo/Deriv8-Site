@@ -55,7 +55,7 @@ function markdownOf(route: Route) {
   if (route.page === 'research') return `# Deriv8 Research\n\n${metaOf(route).description}\n\n${articles.map(article =>
     `## [${article.title}](${site.url}/research/${article.slug})\n\n${article.subtitle}\n\n${article.summary}\n\nBy ${article.author}, ${article.publishedLabel}. ${article.minutes} min read.`).join('\n\n')}`
   if (route.page === 'contact') return `# Contact Deriv8\n\nHave questions or feedback, or want to see Play-E run one of your workflows? Send a message with the form at ${site.url}/contact and the team will get back to you as soon as possible.\n\n${list([
-    `Email: ${site.email}`, `Locations: ${site.locations.join(' and ')}`, `Request a demo: ${site.url}/contact?subject=demo`])}`
+    `Locations: ${site.locations.join(' and ')}`, `Request a demo: ${site.url}/contact?subject=demo`])}`
   return [
     `# ${site.name} ${site.product}: Deterministic AI, built for enterprise`,
     heroDescription,
@@ -75,7 +75,7 @@ function markdownOf(route: Route) {
     '## Frequently asked questions',
     ...faq.map(([question, answer]) => `### ${question}\n\n${answer}`),
     '## Contact',
-    `Request a demo or send a message at ${site.url}/contact, or email ${site.email}.`,
+    `Request a demo or send a message at ${site.url}/contact.`,
   ].join('\n\n')
 }
 
@@ -110,7 +110,7 @@ export function files(today: string): Record<string, string> {
       `  <url><loc>${site.url}${pathOf(route)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`,
     'llms.txt': [
       `# ${site.name}`, `> ${about}`,
-      `Key facts: Play-E learns a workflow by observing an expert, captures it as a reusable state diagram, and executes it on demand with results traceable to source data. It works alongside LLMs rather than replacing them. Contact: ${site.email}. Locations: ${site.locations.join(' and ')}.`,
+      `Key facts: Play-E learns a workflow by observing an expert, captures it as a reusable state diagram, and executes it on demand with results traceable to source data. It works alongside LLMs rather than replacing them. Contact: ${site.url}/contact. Locations: ${site.locations.join(' and ')}.`,
       '## Pages', list(all.filter(({ page }) => page === 'home' || page === 'contact').map(link)),
       '## Research', list(all.filter(({ page }) => page === 'research' || page === 'article').map(link)),
       '## Optional', `- [Full text of every page](${site.url}/llms-full.txt): all of the above in one file`,

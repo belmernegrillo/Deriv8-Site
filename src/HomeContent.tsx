@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import GovernancePreview, { governanceScreens } from './GovernancePreview'
 import Deriv8Logo from './Deriv8Logo'
+import Email from './site/Email'
+import { pageLink } from './site/site'
 
 export const homeLinks = [
   ['Our Difference', '#our-difference'],
@@ -48,7 +50,6 @@ const team = [
 ]
 
 const trademarks = 'Deriv8AGI Inc. | Deriv8™, Deriv8AGI™, Play-E™, Play-E AI™, are all trademarks of Deriv8AGI Inc.'
-const contactHref = 'mailto:info@deriv8.ai?subject=Inquiry%20from%20Deriv8%20website'
 const wrap = 'mx-auto w-full max-w-[1320px] px-5 sm:px-9 lg:px-[5.15vw]'
 const section = 'relative isolate border-t border-[#29213c] py-16 sm:py-23 lg:py-28'
 const heading = 'text-[clamp(36px,5.9vw,82px)] font-semibold leading-[.99] tracking-[-.052em] text-balance'
@@ -197,8 +198,8 @@ export default function HomeContent() {
       <div className={wrap}>
         <h2 className={heading}>Connect with us</h2>
         <p className={`${body} mt-5 max-w-[54ch]`}>Schedule a quick call to learn how Deriv8 can turn your fragmented data across hundreds or thousands of disconnected sources, spanning departments, systems, and geographies into a powerful advantage.</p>
-        <a href={contactHref} className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[#b58af0] bg-[#d8baff] px-5 text-sm font-semibold text-[#1c102a] hover:bg-[#ead8ff] focus-visible:outline-[#e9d6ff]">Contact Us <ArrowIcon /></a>
-        <p className="mt-5 text-base text-[#d0c3df]">contact email: <a className="inline-flex min-h-11 items-center text-[#f1dfff] underline underline-offset-4" href={contactHref}>info@deriv8.ai</a></p>
+        <a href={pageLink('/contact')} className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-[#b58af0] bg-[#d8baff] px-5 text-sm font-semibold text-[#1c102a] hover:bg-[#ead8ff] focus-visible:outline-[#e9d6ff]">Contact Us <ArrowIcon /></a>
+        <p className="mt-5 text-base text-[#d0c3df]">contact email: <Email className="inline-flex min-h-11 items-center text-[#f1dfff] underline underline-offset-4" subject="Inquiry from Deriv8 website" /></p>
       </div>
     </section>
 

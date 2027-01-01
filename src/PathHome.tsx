@@ -8,7 +8,8 @@ import { daylightPeople as team } from './NarrativeHome'
 import LogoRings, { ChapterRing } from './LogoRings'
 import { ease, wander } from './path-math'
 import Faq from './site/Faq'
-import { pageLink, site } from './site/site'
+import Email from './site/Email'
+import { pageLink } from './site/site'
 
 /** True in Option 13, where the Play-E rings and Daylight palette join the path. */
 const Hybrid = createContext(false)
@@ -556,7 +557,7 @@ export default function PathHome({ versionControl, hybrid = false, reducedMotion
           </ol>
           <div className="mt-14 flex flex-col items-center text-center sm:mt-20">
             <a href={pageLink('/contact', { subject: 'demo' })} className={primary}>Request a demo <Arrow diagonal /></a>
-            <p className="mt-4 text-sm text-(color:--e-muted)">Or email <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-(color:--e-text)">{site.email}</a></p>
+            <p className="mt-4 text-sm text-(color:--e-muted)">Or email <Email className="underline underline-offset-4 hover:text-(color:--e-text)" /></p>
           </div>
         </div>
       </section>

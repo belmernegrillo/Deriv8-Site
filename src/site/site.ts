@@ -9,10 +9,14 @@ export const site = {
   product: 'Play-E',
   /** The public address. Canonical links, the sitemap and social cards are built from it. */
   url: 'https://deriv8.ai',
-  email: 'info@deriv8.ai',
+  /** The two halves of the contact address. They are kept apart so the address appears nowhere in the site's files. */
+  mailbox: ['info', 'deriv8.ai'],
   locations: ['Portland', 'San Francisco'],
   socialImage: '/deriv8/social-card.png',
 }
+
+/** The contact address, put together only in a visitor's browser. Pages show it with the Email component. */
+export const emailAddress = () => site.mailbox.join(String.fromCharCode(8 * 8))
 
 // ---- Pages and links ----
 
@@ -91,10 +95,9 @@ const organization = {
   legalName: site.legalName,
   url: `${site.url}/`,
   logo: `${site.url}/deriv8/deriv8-logo-light.png`,
-  email: site.email,
   description: 'Deriv8 builds Play-E, deterministic AI that learns enterprise workflows and runs them on demand with repeatable, traceable results.',
   location: site.locations.map(name => ({ '@type': 'Place', name })),
-  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, url: `${site.url}/contact` },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: `${site.url}/contact` },
 }
 const website = { '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`, publisher: { '@id': organization['@id'] }, inLanguage: 'en' }
 const crumbs = (...trail: [string, string][]) => ({

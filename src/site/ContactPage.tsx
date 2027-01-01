@@ -1,17 +1,19 @@
 import { useState, type FormEvent } from 'react'
 import { primary, quiet, shell } from './Frame'
-import { site } from './site'
+import Email from './Email'
+import { emailAddress, site } from './site'
 
 // Where the form delivers messages. FormSubmit forwards each one to the address at the end of
-// this link; the first message sent asks that inbox to confirm once. To use another service,
-// change this one line: the form posts its fields as JSON and expects a success reply.
-const endpoint = `https://formsubmit.co/ajax/${site.email}`
+// this link; the first message sent asks that inbox to confirm once, and the confirmation gives a
+// private code that can replace the address here. To use another service, change this one line:
+// the form posts its fields as JSON and expects a success reply.
+const endpoint = () => `https://formsubmit.co/ajax/${emailAddress()}`
 
 const subjects = ['General inquiry', 'Request a demo', 'Partnership', 'Investment', 'Press'] as const
 type Sent = { state: 'idle' | 'sending' | 'failed' } | { state: 'sent'; name: string; email: string }
 
 /** The message as an email draft, for when the form cannot deliver it. */
-const draft = (data: Record<string, string>) => `mailto:${site.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(
+const draft = (data: Record<string, string>) => `mailto:${emailAddress()}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(
   `${data.message}\n\n${data.name}${data.phone ? `\n${data.phone}` : ''}`)}`
 
 export default function ContactPage() {
@@ -28,7 +30,7 @@ export default function ContactPage() {
     setFallback(draft(data))
     setSent({ state: 'sending' })
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(endpoint(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...data, _subject: `Deriv8 site: ${data.subject} from ${data.name}`, _template: 'table', _captcha: 'false' }),
@@ -49,7 +51,7 @@ export default function ContactPage() {
       <dl className="mt-10 grid max-w-[26rem] gap-6 border-t border-(--e-lineStrong) pt-8 sm:grid-cols-2">
         <div>
           <dt className="text-sm text-(color:--e-muted)">Email</dt>
-          <dd className="mt-1"><a href={`mailto:${site.email}`} className={`${quiet} min-h-0 text-base`}>{site.email}</a></dd>
+          <dd className="mt-1"><Email className={`${quiet} min-h-0 text-base`} /></dd>
         </div>
         <div>
           <dt className="text-sm text-(color:--e-muted)">Location</dt>
